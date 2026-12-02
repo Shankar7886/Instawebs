@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -23,6 +24,7 @@ import { PRODUCTS, POPULAR_COMPARISONS, STATS, productBySlug, productsInCategory
 import { GUIDES } from "../data/guides";
 import ProductCard from "../components/ProductCard";
 import ShortlistBuilder from "../components/ShortlistBuilder";
+import { LogoFloor, RotatingWord, SCENES, SceneCaption, useScene } from "../components/HeroStage";
 import Icon from "../components/Icon";
 import { Aurora, IconTile, LogoMark, ProductMark, Reveal, SectionHeader } from "../components/ui";
 import { formatDate, priceLabel, priceUnit } from "../lib/format";
@@ -68,68 +70,79 @@ function HeroSearch() {
   );
 }
 
-const FLOAT_LEFT = [
-  ["slack", "left-[3%] top-[16%]", 0],
-  ["notion", "left-[8%] top-[38%]", -2],
-  ["shopify", "left-[2%] top-[60%]", -4],
-  ["zoom", "left-[9%] top-[82%]", -1],
-];
-const FLOAT_RIGHT = [
-  ["asana", "right-[3%] top-[18%]", -3],
-  ["xero", "right-[8%] top-[40%]", -1],
-  ["zendesk", "right-[2%] top-[62%]", -5],
-  ["mailchimp", "right-[9%] top-[84%]", -2],
-];
-
 function Hero() {
+  const [paused, setPaused] = useState(false);
+  const [scene, setScene] = useScene(paused);
   return (
     <section className="noise relative -mt-[68px] overflow-hidden pt-[68px]">
-      <Aurora />
+      <Aurora intensity={0.85} />
       <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[46rem] xl:block" aria-hidden="true">
-        {[...FLOAT_LEFT, ...FLOAT_RIGHT].map(([slug, pos, delay]) => (
-          <div key={slug} className={`absolute ${pos} animate-float`} style={{ animationDelay: `${delay}s` }}>
-            <div className="rounded-2xl bg-white/70 p-1.5 shadow-lift ring-1 ring-white backdrop-blur">
-              <ProductMark product={productBySlug(slug)} size="md" />
-            </div>
-          </div>
-        ))}
-      </div>
 
-      <div className="container-site relative pb-16 pt-16 text-center sm:pt-24">
+      <div className="container-site relative pt-12 text-center sm:pt-20">
         <div className="animate-fade-up">
           <Link
             to="/about#launch-status"
             className="group mb-8 inline-flex items-center gap-2 rounded-full border border-ink-150 bg-white/80 py-1 pl-1 pr-3 text-xs text-ink-600 shadow-soft backdrop-blur transition hover:border-iris-200"
           >
             <span className="rounded-full bg-gradient-to-r from-iris-600 to-aqua-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">Independent</span>
-            Nobody pays to rank here
+            {STATS.products} tools · nobody pays to rank
             <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
-          <h1 className="mx-auto max-w-5xl text-[2.9rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl lg:text-[5.75rem]">
-            Find the software
-            <br className="hidden sm:block" /> your team will <span className="serif-accent text-gradient pr-2">love.</span>
+
+          <h1 className="mx-auto max-w-6xl text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[5.4rem]">
+            <span className="block sm:inline">Find the </span>
+            <RotatingWord index={scene} />
+            <br />
+            your team will love.
           </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-ink-500 sm:text-xl">
-            Explore {STATS.products} leading business tools across {STATS.categories} categories. Compare plans side by side and shortlist with confidence.
+
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-ink-500">
+            Every leading business tool in one calm place. Compare real plans side by side, then shortlist with confidence.
           </p>
-          <div className="mx-auto mt-10 max-w-2xl">
+
+          <div className="mx-auto mt-9 max-w-2xl" onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
             <HeroSearch />
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
-              <span className="mr-1 text-ink-400">Popular</span>
-              {POPULAR.map((slug) => (
-                <Link key={slug} to={`/categories/${slug}`} className="rounded-full border border-ink-150 bg-white/70 px-3 py-1 text-[13px] text-ink-600 backdrop-blur transition hover:-translate-y-0.5 hover:border-iris-200 hover:text-iris-700 hover:shadow-soft">
-                  {categoryBySlug(slug).name}
-                </Link>
-              ))}
-            </div>
+          </div>
+
+          <div className="no-scrollbar -mx-4 mt-6 flex justify-start gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="tablist" aria-label="Explore by category">
+            {SCENES.map((s, i) => (
+              <button
+                key={s.word}
+                type="button"
+                role="tab"
+                aria-selected={i === scene}
+                onClick={() => {
+                  setScene(i);
+                  setPaused(true);
+                }}
+                className={`relative shrink-0 overflow-hidden whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] transition-colors ${i === scene ? "border-ink-950 bg-ink-950 text-white" : "border-ink-150 bg-white/70 text-ink-600 backdrop-blur hover:border-ink-300 hover:text-ink-950"}`}
+              >
+                {s.word.replace(/^\w/, (c) => c.toUpperCase())}
+                {i === scene && !paused && (
+                  <motion.span key={scene} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.8, ease: "linear" }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-iris-400 to-aqua-400" />
+                )}
+              </button>
+            ))}
           </div>
         </div>
+      </div>
 
-        <div className="mt-16 animate-fade-up text-left [animation-delay:200ms] sm:mt-20">
-          <ShortlistBuilder />
+      <div className="relative mt-10 animate-fade-up [animation-delay:250ms] sm:mt-14">
+        <LogoFloor index={scene} />
+        <div className="absolute inset-x-0 bottom-8 flex justify-center px-4 sm:bottom-12">
+          <SceneCaption index={scene} />
         </div>
+      </div>
+    </section>
+  );
+}
 
+function BuilderSection() {
+  return (
+    <section className="relative overflow-x-clip py-20 sm:py-28">
+      <div className="container-site">
+        <SectionHeader center eyebrow="Try it now" title="Build a shortlist" accent="in seconds." text="Filter, tap the tools you like, and compare them side by side. No sign-up needed." />
+        <ShortlistBuilder />
         <dl className="mx-auto mt-16 grid max-w-3xl grid-cols-2 items-center justify-center gap-x-6 gap-y-8 sm:flex sm:gap-x-10">
           {[
             [STATS.products, "products"],
@@ -137,7 +150,7 @@ function Hero() {
             [STATS.vendors, "vendors"],
             [0, "paid rankings"],
           ].map(([n, l], i) => (
-            <div key={l} className="flex items-center gap-10">
+            <div key={l} className="flex items-center justify-center gap-10">
               {i > 0 && <span className="hidden h-8 w-px bg-ink-200 sm:block" aria-hidden="true" />}
               <div className="text-center">
                 <dd className="text-3xl font-semibold tracking-tight text-ink-950">{n}</dd>
@@ -150,7 +163,6 @@ function Hero() {
     </section>
   );
 }
-
 
 /* ---------------- Logo marquee ---------------- */
 
@@ -629,6 +641,7 @@ export default function Home() {
     <>
       <Hero />
       <LogoMarquee />
+      <BuilderSection />
       <Bento />
       <CategoryExplorer />
       <EditorsPicks />
