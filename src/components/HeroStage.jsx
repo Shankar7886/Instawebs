@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookmarkCheck, Check, Gift, Sparkles, Timer, TrendingDown } from "lucide-react";
 import { PRODUCTS } from "../data/products";
 import { ProductMark } from "./ui";
 
@@ -14,6 +14,8 @@ export const SCENES = [
   { word: "online store", cats: ["ecommerce", "website-builders"] },
   { word: "analytics stack", cats: ["analytics", "business-intelligence", "database-software"] },
 ];
+
+export const SCENE_MS = 4200;
 
 const priceNum = (p) => (p.startingPrice ? parseFloat(p.startingPrice.replace(/[^0-9.]/g, "")) : null);
 
@@ -30,7 +32,7 @@ export function useScene(paused) {
 export function RotatingWord({ index }) {
   const word = SCENES[index].word;
   return (
-    <span className="relative inline-flex justify-center whitespace-nowrap align-baseline">
+    <span className="relative inline-flex justify-center whitespace-nowrap align-baseline lg:justify-start">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={word}
@@ -47,126 +49,227 @@ export function RotatingWord({ index }) {
   );
 }
 
-// A perspective floor with one tile per product. When the scene changes, the
-// matching products glide to the centre and rise; the rest flow outwards.
-const COLS = 12;
-const ROWS = 5;
-// Cells ordered by distance from the focus point (upper-middle of the floor).
-const CELLS = Array.from({ length: COLS * ROWS }, (_, k) => ({ c: k % COLS, r: Math.floor(k / COLS) }))
-  .map((cell) => ({ ...cell, d: Math.hypot((cell.c - (COLS - 1) / 2) * 1, (cell.r - 1.6) * 1.35) }))
-  .sort((a, b) => a.d - b.d);
+// A crisp "live comparison" window: the top tools for the current scene,
+// with real starting prices, offers and the features they share.
+const short = (name) => name.replace(" Sales Cloud", "").replace(" Workforce Now", "").replace(" Marketing Hub", "");
 
-export function LogoFloor({ index }) {
+export function HeroWindow({ index, compact = false }) {
   const scene = SCENES[index];
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotX = useSpring(useTransform(my, [-1, 1], [46, 38]), { stiffness: 70, damping: 20 });
-  const rotZ = useSpring(useTransform(mx, [-1, 1], [-3.5, 3.5]), { stiffness: 70, damping: 20 });
-  const [cell, setCell] = useState(84);
-
-  useEffect(() => {
-    const onMove = (e) => {
-      mx.set((e.clientX / window.innerWidth) * 2 - 1);
-      my.set((e.clientY / window.innerHeight) * 2 - 1);
-    };
-    const onResize = () => setCell(window.innerWidth < 640 ? 58 : 84);
-    onResize();
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [mx, my]);
-
-  // Active products take the cells closest to the focus; the rest keep a stable order.
-  const placement = useMemo(() => {
-    const on = PRODUCTS.filter((p) => p.categories.some((c) => scene.cats.includes(c)));
-    const off = PRODUCTS.filter((p) => !on.includes(p)).sort((a, b) => ((a.order * 37) % 61) - ((b.order * 37) % 61));
-    const map = {};
-    [...on, ...off].forEach((p, i) => (map[p.slug] = { ...CELLS[i], on: i < on.length }));
-    return map;
-  }, [scene]);
-
-  const gap = cell * 0.2;
-  const rowGap = cell * 0.42; // room for the name labels under raised tiles
-  const width = COLS * cell + (COLS - 1) * gap;
-  const height = ROWS * cell + (ROWS - 1) * rowGap;
+  const items = PRODUCTS.filter((p) => p.categories.some((c) => scene.cats.includes(c)));
+  const top = [...items].sort((a, b) => Number(b.editorsPick) - Number(a.editorsPick) || a.order - b.order).slice(0, 4);
+  const prices = top.map(priceNum);
+  const max = Math.max(...prices.filter((n) => n != null), 1);
+  const lowest = Math.min(...prices.filter((n) => n != null));
+  const shared = (top[0]?.features || []).filter((f) => top.every((p) => p.features.includes(f))).slice(0, 4);
+  const href = `/compare?p=${top.map((p) => p.slug).join(",")}`;
 
   return (
-    <div className="relative h-[19rem] w-full overflow-hidden sm:h-[26rem] [perspective:1600px] [perspective-origin:50%_0%]" aria-hidden="true">
-      <div className="absolute left-1/2 top-0 -translate-x-1/2 [transform-style:preserve-3d]" style={{ width, height }}>
-        <motion.div style={{ rotateX: rotX, rotateZ: rotZ, transformStyle: "preserve-3d", transformOrigin: "50% 0%", width, height }} className="relative">
-          {PRODUCTS.map((p) => {
-            const pos = placement[p.slug];
-            return (
-              <motion.div
-                key={p.slug}
-                initial={false}
-                animate={{ x: pos.c * (cell + gap), y: pos.r * (cell + rowGap), z: pos.on ? 34 : 0, opacity: pos.on ? 1 : 0.42, scale: pos.on ? 1.04 : 0.94 }}
-                transition={{ type: "spring", stiffness: 70, damping: 16, mass: 0.9 }}
-                style={{ width: cell, height: cell, transformStyle: "preserve-3d" }}
-                className="absolute left-0 top-0"
-              >
-                <motion.div initial={false} animate={{ opacity: pos.on ? 0.5 : 0 }} transition={{ duration: 0.6 }} className="absolute inset-[-16%] rounded-[30%] blur-xl" style={{ background: p.brandColor }} />
-                <div className={`relative flex h-full w-full items-center justify-center rounded-[24%] border bg-white transition-shadow duration-700 ${pos.on ? "border-white shadow-[0_22px_34px_-14px_rgba(11,12,23,.5)]" : "border-ink-150/80 shadow-soft"}`}>
-                  <ProductMark product={p} size={cell < 70 ? "sm" : "md"} className="!shadow-none !ring-0" />
+    <div className={`relative ${compact ? "" : "mx-auto max-w-5xl"}`}>
+      <div className="absolute -inset-x-10 -bottom-10 top-10 rounded-[3rem] bg-gradient-to-r from-iris-300/50 via-[#f5c4ff]/40 to-aqua-300/50 blur-3xl" aria-hidden="true" />
+      <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-white/85 text-left shadow-float ring-1 ring-ink-950/[0.04] backdrop-blur-xl">
+        {/* window chrome */}
+        <div className="flex items-center gap-3 border-b border-ink-100 px-4 py-3 sm:px-5">
+          <div className="hidden gap-1.5 sm:flex" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-ink-200" />
+            <span className="h-2.5 w-2.5 rounded-full bg-ink-200" />
+            <span className="h-2.5 w-2.5 rounded-full bg-ink-200" />
+          </div>
+          <div className="flex min-w-0 flex-1 items-center gap-2 text-[13px] text-ink-500 sm:justify-center">
+            <span className="hidden sm:inline">Compare</span>
+            <span className="hidden text-ink-300 sm:inline">/</span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span key={scene.word} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="truncate font-medium text-ink-950">
+                {items.length} {scene.word} tools
+              </motion.span>
+            </AnimatePresence>
+          </div>
+          <Link to={href} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink-950 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-ink-800">
+            Open comparison <ArrowRight className="h-3 w-3" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className={compact ? "" : "grid lg:grid-cols-[1fr_17rem]"}>
+          {/* product columns */}
+          <div className={`grid grid-cols-2 gap-px bg-ink-100 ${compact ? "" : "sm:grid-cols-4"}`}>
+            {[0, 1, 2, 3].map((slot) => {
+              const p = top[slot];
+              return (
+                <div key={slot} className="relative bg-white p-4 sm:p-5">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {p ? (
+                      <motion.div
+                        key={p.slug}
+                        initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}
+                        transition={{ duration: 0.35, delay: slot * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <Link to={`/software/${p.slug}`} className="group block">
+                          <div className="flex items-center justify-between">
+                            <ProductMark product={p} size="sm" />
+                            {prices[slot] != null && prices[slot] === lowest && (
+                              <span className="rounded-full bg-mint-50 px-2 py-0.5 text-[10px] font-semibold text-mint-700 ring-1 ring-mint-100">Lowest</span>
+                            )}
+                          </div>
+                          <p className="mt-3 truncate text-[15px] font-semibold text-ink-950 group-hover:text-iris-700">{short(p.name)}</p>
+                          <p className="truncate text-xs text-ink-400">{p.vendor}</p>
+                          <p className="mt-4 text-2xl font-semibold tracking-tight text-ink-950">
+                            {p.startingPrice || "Quote"}
+                            {p.startingPrice && <span className="ml-0.5 text-[11px] font-normal tracking-normal text-ink-400">{p.priceUnit}</span>}
+                          </p>
+                          <div className="mt-3 flex min-h-[22px] flex-wrap gap-1">
+                            {p.freePlan && (
+                              <span className="inline-flex items-center gap-1 rounded-md bg-iris-50 px-1.5 py-0.5 text-[10px] font-medium text-iris-700">
+                                <Gift className="h-3 w-3" aria-hidden="true" /> Free plan
+                              </span>
+                            )}
+                            {p.freeTrial && (
+                              <span className="inline-flex items-center gap-1 rounded-md bg-aqua-50 px-1.5 py-0.5 text-[10px] font-medium text-aqua-600">
+                                <Timer className="h-3 w-3" aria-hidden="true" /> Trial
+                              </span>
+                            )}
+                          </div>
+                          <ul className="mt-4 hidden space-y-1.5 border-t border-ink-100 pt-4 sm:block">
+                            {p.features.slice(0, compact ? 2 : 4).map((f) => (
+                              <li key={f} className="flex items-center gap-1.5 truncate text-[11px] text-ink-500">
+                                <Check className="h-3 w-3 shrink-0 text-mint-600" aria-hidden="true" />
+                                <span className="truncate">{f}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </Link>
+                      </motion.div>
+                    ) : (
+                      <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-full min-h-[10rem] items-center justify-center rounded-xl border border-dashed border-ink-150 text-xs text-ink-300">
+                        Add a tool
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-                <motion.span
-                  initial={false}
-                  animate={{ opacity: pos.on ? 1 : 0, y: pos.on ? 0 : -4 }}
-                  transition={{ duration: 0.4, delay: pos.on ? 0.35 : 0 }}
-                  className="absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink-950 px-2 py-0.5 text-[10px] font-semibold text-white shadow-card sm:text-[11px]"
-                >
-                  {p.name.replace(" Sales Cloud", "").replace(" Workforce Now", "")}
-                </motion.span>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+              );
+            })}
+          </div>
+
+          {/* insight rail */}
+          <div className={compact ? "hidden" : "hidden border-l border-ink-100 bg-ink-50/40 p-5 lg:block"}>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-400">Entry price</p>
+            <div className="mt-3 space-y-2.5">
+              {top.map((p, i) => (
+                <div key={p.slug} className="flex items-center gap-2 text-xs">
+                  <span className="w-16 truncate text-ink-600">{short(p.name)}</span>
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-100">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${prices[i] == null ? 0 : Math.max(6, (prices[i] / max) * 100)}%` }}
+                      transition={{ duration: 0.7, delay: 0.15 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full rounded-full"
+                      style={{ background: p.brandColor }}
+                    />
+                  </div>
+                  <span className="w-9 text-right font-medium tabular-nums text-ink-950">{p.startingPrice || "—"}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-400">All {top.length} include</p>
+            <ul className="mt-3 space-y-2">
+              {(shared.length ? shared : ["Compared on real plan data"]).map((f) => (
+                <li key={scene.word + f} className="flex items-center gap-2 text-xs text-ink-700">
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-mint-100 text-mint-700">
+                    <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                  </span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 flex items-start gap-1.5 text-[11px] leading-4 text-ink-400">
+              <Sparkles className="mt-px h-3 w-3 shrink-0 text-iris-500" aria-hidden="true" />
+              Ranked by our editors. No vendor can pay for position.
+            </p>
+          </div>
+        </div>
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-canvas" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-canvas to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-canvas to-transparent" />
     </div>
   );
 }
 
-export function SceneCaption({ index }) {
+// Hero showcase: the comparison window on a pointer-driven 3D tilt, with
+// floating callouts that update with each scene.
+export function HeroShowcase({ index }) {
   const scene = SCENES[index];
   const items = PRODUCTS.filter((p) => p.categories.some((c) => scene.cats.includes(c)));
-  const prices = items.map(priceNum).filter((n) => n != null);
-  const from = prices.length ? Math.min(...prices) : null;
   const top = [...items].sort((a, b) => Number(b.editorsPick) - Number(a.editorsPick) || a.order - b.order).slice(0, 4);
+  const cheapest = [...top].filter((p) => priceNum(p) != null).sort((a, b) => priceNum(a) - priceNum(b))[0];
+  const pick = top[0];
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotY = useSpring(useTransform(mx, [-1, 1], [-7, 7]), { stiffness: 90, damping: 18 });
+  const rotX = useSpring(useTransform(my, [-1, 1], [6, -6]), { stiffness: 90, damping: 18 });
+  const glowX = useTransform(mx, [-1, 1], ["20%", "80%"]);
+  const glowY = useTransform(my, [-1, 1], ["10%", "90%"]);
+
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set(((e.clientX - r.left) / r.width) * 2 - 1);
+    my.set(((e.clientY - r.top) / r.height) * 2 - 1);
+  };
+  const reset = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  const chip = "absolute z-20 hidden items-center gap-2.5 rounded-2xl border border-white bg-white/90 py-2 pl-2 pr-3.5 text-left shadow-lift backdrop-blur-xl sm:flex";
+
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div key={scene.word} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }}>
-        <Link
-          to={`/compare?p=${top.map((p) => p.slug).join(",")}`}
-          className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-ink-150 bg-white/90 py-2 pl-4 pr-4 text-[13px] shadow-card backdrop-blur transition hover:-translate-y-0.5 hover:shadow-lift sm:py-1.5 sm:pl-1.5 sm:text-sm"
-        >
-          <span className="hidden -space-x-2 sm:flex">
-            {top.map((p) => (
-              <span key={p.slug} className="rounded-lg ring-2 ring-white">
-                <ProductMark product={p} size="xs" />
+    <div className="relative [perspective:1400px]" onPointerMove={onMove} onPointerLeave={reset}>
+      <motion.div style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }} className="relative">
+        <HeroWindow index={index} compact />
+        {/* moving sheen */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[1.75rem] mix-blend-soft-light"
+          style={{ background: useTransform([glowX, glowY], ([x, y]) => `radial-gradient(420px circle at ${x} ${y}, rgba(255,255,255,.9), transparent 60%)`) }}
+        />
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={"a" + scene.word}
+            initial={{ opacity: 0, y: 12, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.25 }}
+            className={`${chip} -left-6 -top-7 [transform:translateZ(60px)]`}
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-mint-50 text-mint-600">
+              <TrendingDown className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="text-xs leading-4">
+              <span className="block text-ink-400">Lowest entry</span>
+              <span className="font-semibold text-ink-950">
+                {cheapest ? `${cheapest.startingPrice} · ${short(cheapest.name)}` : "Quote-based"}
               </span>
-            ))}
-          </span>
-          <span className="text-ink-600">
-            <span className="font-semibold text-ink-950">{items.length}</span> {scene.word} tools
-            {from != null && (
-              <>
-                {" "}
-                · from <span className="font-semibold text-ink-950">${from}</span>
-              </>
-            )}
-          </span>
-          <span className="inline-flex items-center gap-1 font-medium text-iris-600">
-            <span className="sm:hidden">Compare</span>
-            <span className="hidden sm:inline">Compare top {top.length}</span> <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </span>
-        </Link>
+            </span>
+          </motion.div>
+        </AnimatePresence>
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={"b" + scene.word}
+            initial={{ opacity: 0, y: 12, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.45 }}
+            className={`${chip} -bottom-6 -right-6 [transform:translateZ(80px)]`}
+          >
+            {pick && <ProductMark product={pick} size="xs" />}
+            <span className="text-xs leading-4">
+              <span className="block text-ink-400">Editor&apos;s pick</span>
+              <span className="font-semibold text-ink-950">{pick ? short(pick.name) : "—"}</span>
+            </span>
+            <BookmarkCheck className="ml-1 h-4 w-4 text-iris-500" aria-hidden="true" />
+          </motion.div>
+        </AnimatePresence>
       </motion.div>
-    </AnimatePresence>
+    </div>
   );
 }

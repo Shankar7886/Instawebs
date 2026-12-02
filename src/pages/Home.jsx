@@ -24,7 +24,7 @@ import { PRODUCTS, POPULAR_COMPARISONS, STATS, productBySlug, productsInCategory
 import { GUIDES } from "../data/guides";
 import ProductCard from "../components/ProductCard";
 import ShortlistBuilder from "../components/ShortlistBuilder";
-import { LogoFloor, RotatingWord, SCENES, SceneCaption, useScene } from "../components/HeroStage";
+import { HeroShowcase, RotatingWord, SCENES, SCENE_MS, useScene } from "../components/HeroStage";
 import Icon from "../components/Icon";
 import { Aurora, IconTile, LogoMark, ProductMark, Reveal, SectionHeader } from "../components/ui";
 import { formatDate, priceLabel, priceUnit } from "../lib/format";
@@ -78,33 +78,34 @@ function Hero() {
       <Aurora intensity={0.85} />
       <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />
 
-      <div className="container-site relative pt-12 text-center sm:pt-20">
-        <div className="animate-fade-up">
+      <div className="container-site relative grid grid-cols-1 items-center gap-12 pb-16 pt-10 sm:pt-14 lg:min-h-[min(calc(100svh-120px),780px)] lg:grid-cols-[1.02fr_1fr] lg:gap-14 lg:pb-14 lg:pt-6">
+        <div className="min-w-0 animate-fade-up text-center lg:text-left">
           <Link
             to="/about#launch-status"
-            className="group mb-8 inline-flex items-center gap-2 rounded-full border border-ink-150 bg-white/80 py-1 pl-1 pr-3 text-xs text-ink-600 shadow-soft backdrop-blur transition hover:border-iris-200"
+            className="group mb-7 inline-flex items-center gap-2 rounded-full border border-ink-150 bg-white/80 py-1 pl-1 pr-3 text-xs text-ink-600 shadow-soft backdrop-blur transition hover:border-iris-200"
           >
             <span className="rounded-full bg-gradient-to-r from-iris-600 to-aqua-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">Independent</span>
             {STATS.products} tools · nobody pays to rank
             <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
 
-          <h1 className="mx-auto max-w-6xl text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[5.4rem]">
-            <span className="block sm:inline">Find the </span>
+          <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl xl:text-[4.1rem]">
+            Find the
+            <br />
             <RotatingWord index={scene} />
             <br />
-            your team will love.
+            <span className="sm:whitespace-nowrap">your team will love.</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-ink-500">
+          <p className="mx-auto mt-6 max-w-lg text-lg leading-8 text-ink-500 lg:mx-0">
             Every leading business tool in one calm place. Compare real plans side by side, then shortlist with confidence.
           </p>
 
-          <div className="mx-auto mt-9 max-w-2xl" onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
+          <div className="mx-auto mt-8 max-w-xl lg:mx-0" onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
             <HeroSearch />
           </div>
 
-          <div className="no-scrollbar -mx-4 mt-6 flex justify-start gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="tablist" aria-label="Explore by category">
+          <div className="no-scrollbar -mx-4 mt-5 flex justify-start gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 lg:justify-start" role="tablist" aria-label="Explore by category">
             {SCENES.map((s, i) => (
               <button
                 key={s.word}
@@ -119,18 +120,15 @@ function Hero() {
               >
                 {s.word.replace(/^\w/, (c) => c.toUpperCase())}
                 {i === scene && !paused && (
-                  <motion.span key={scene} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.8, ease: "linear" }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-iris-400 to-aqua-400" />
+                  <motion.span key={scene} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SCENE_MS / 1000, ease: "linear" }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-iris-400 to-aqua-400" />
                 )}
               </button>
             ))}
           </div>
         </div>
-      </div>
 
-      <div className="relative mt-10 animate-fade-up [animation-delay:250ms] sm:mt-14">
-        <LogoFloor index={scene} />
-        <div className="absolute inset-x-0 bottom-8 flex justify-center px-4 sm:bottom-12">
-          <SceneCaption index={scene} />
+        <div className="min-w-0 animate-fade-up [animation-delay:200ms]">
+          <HeroShowcase index={scene} />
         </div>
       </div>
     </section>
@@ -196,101 +194,6 @@ function LogoMarquee() {
 }
 
 /* ---------------- Bento ---------------- */
-
-function Bento() {
-  const chips = ["Free plan", "Mid-market", "iOS", "API", "Freemium", "Workflow automation", "Enterprise", "Cloud"];
-  return (
-    <section className="container-site py-20 sm:py-28">
-      <SectionHeader center eyebrow="Built for decisions" title="Everything you need" accent="to decide well." text="Fewer tabs, fewer sales calls and fewer regrets. TripCore keeps the research in one calm place." />
-      <div className="grid gap-4 md:grid-cols-6">
-        <Reveal className="spotlight card p-7 md:col-span-4 md:row-span-2">
-          <IconTile>
-            <GitCompareArrows className="h-5 w-5" aria-hidden="true" />
-          </IconTile>
-          <h3 className="mt-5 text-2xl font-semibold">Side-by-side comparison</h3>
-          <p className="mt-2 max-w-md text-ink-500">Put up to four products in one table: pricing, plans, platforms and every listed feature, with differences highlighted.</p>
-          <div className="mt-8 overflow-hidden rounded-2xl border border-ink-150 bg-canvas">
-            {[
-              ["", "asana", "monday-com", "clickup"],
-              ["Starting price", "$10.99", "$9", "$9"],
-              ["Free plan", "✓", "✓", "✓"],
-              ["Company sizes", "4", "3", "4"],
-            ].map((row, i) => (
-              <div key={i} className={`grid grid-cols-4 text-sm ${i ? "border-t border-ink-150/70" : ""}`}>
-                {row.map((cell, j) =>
-                  i === 0 && j > 0 ? (
-                    <div key={j} className="flex items-center gap-2 px-4 py-3">
-                      <ProductMark product={productBySlug(cell)} size="xs" />
-                      <span className="hidden truncate text-xs font-semibold text-ink-900 sm:inline">{productBySlug(cell).name}</span>
-                    </div>
-                  ) : (
-                    <div key={j} className={`px-4 py-3 ${j === 0 ? "text-xs text-ink-500" : "font-medium text-ink-900"}`}>
-                      {cell === "✓" ? <Check className="h-4 w-4 text-mint-500" aria-label="Yes" /> : cell}
-                    </div>
-                  )
-                )}
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={80} className="spotlight card overflow-hidden p-7 md:col-span-2">
-          <IconTile>
-            <Filter className="h-5 w-5" aria-hidden="true" />
-          </IconTile>
-          <h3 className="mt-5 text-xl font-semibold">Filters that think like buyers</h3>
-          <p className="mt-2 text-sm text-ink-500">Size, budget, platforms and must-have features.</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {chips.map((c, i) => (
-              <span key={c} className={`chip py-1 ${i % 3 === 0 ? "bg-iris-50 text-iris-700 ring-1 ring-iris-100" : "bg-ink-100 text-ink-600"}`}>
-                {c}
-              </span>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={160} className="spotlight card hidden p-7 md:col-span-2 md:block">
-          <IconTile>
-            <Command className="h-5 w-5" aria-hidden="true" />
-          </IconTile>
-          <h3 className="mt-5 text-xl font-semibold">Search anything, instantly</h3>
-          <p className="mt-2 text-sm text-ink-500">
-            Press <kbd className="rounded border border-ink-200 bg-ink-50 px-1.5 text-xs">⌘K</kbd> anywhere to jump to a product, category or guide.
-          </p>
-        </Reveal>
-
-        <Reveal delay={60} className="spotlight card p-7 md:col-span-3">
-          <IconTile>
-            <Bookmark className="h-5 w-5" aria-hidden="true" />
-          </IconTile>
-          <h3 className="mt-5 text-xl font-semibold">A shortlist that follows you</h3>
-          <p className="mt-2 text-sm text-ink-500">Save products as you research. No account, no email, no follow-up calls.</p>
-          <div className="mt-6 flex -space-x-2">
-            {["notion", "slack", "zoom", "dropbox", "trello"].map((s) => (
-              <span key={s} className="rounded-[14px] ring-4 ring-white">
-                <ProductMark product={productBySlug(s)} size="sm" />
-              </span>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={140} className="relative overflow-hidden rounded-2xl bg-ink-950 p-7 text-white shadow-float md:col-span-3">
-          <Aurora intensity={0.5} />
-          <div className="relative">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
-              <Ban className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="mt-5 text-xl font-semibold text-white">Rankings aren't for sale</h3>
-            <p className="mt-2 max-w-sm text-sm text-ink-300">Vendors can claim and correct listings, but no plan buys a better position, rating or review. Sponsored slots are always labelled.</p>
-            <Link to="/vendors/pricing#not-for-sale" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-white hover:underline">
-              Our promise <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
 
 /* ---------------- Categories ---------------- */
 
@@ -444,158 +347,11 @@ function Comparisons() {
 
 /* ---------------- Industries ---------------- */
 
-function Industries() {
-  return (
-    <section className="container-site py-20 sm:py-28">
-      <SectionHeader
-        eyebrow="Industries"
-        title="Picked for how"
-        accent="your industry works."
-        action={
-          <Link to="/industries" className="btn-secondary">
-            All industries <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        }
-      />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {INDUSTRIES.map((ind, i) => (
-          <Reveal key={ind.slug} delay={(i % 4) * 50}>
-            <Link to={`/industries/${ind.slug}`} className="spotlight card card-hover group flex items-center gap-3 p-3.5 sm:gap-4 sm:p-4">
-              <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl bg-ink-950 text-white transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105">
-                <Icon name={ind.icon} className="h-5 w-5" />
-              </span>
-              <span className="relative min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-ink-950">{ind.name}</span>
-                <span className="block text-xs text-ink-400">{productsInIndustry(ind.slug).length} products</span>
-              </span>
-              <ArrowRight className="relative hidden h-4 w-4 text-ink-300 transition-all group-hover:translate-x-0.5 group-hover:text-iris-600 sm:block" aria-hidden="true" />
-            </Link>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Trust ---------------- */
-
-function Trust() {
-  return (
-    <section className="relative overflow-hidden border-y border-ink-150/70 bg-white py-20 sm:py-28">
-      <div className="container-site grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
-        <Reveal>
-          <p className="eyebrow mb-5">Reviews</p>
-          <blockquote className="text-3xl font-semibold leading-[1.15] text-ink-950 sm:text-[2.6rem]">
-            We'd rather show <span className="serif-accent text-iris-600">“no reviews yet”</span> than a score we can't stand behind.
-          </blockquote>
-          <p className="mt-6 max-w-lg text-lg leading-8 text-ink-500">When reviews open, every one will come from a verified user and follow published rules. Until then, you'll never see a made-up star rating here.</p>
-          <Link to="/review-guidelines" className="link mt-6 inline-flex items-center gap-1">
-            Read the review guidelines <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </Reveal>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {[
-            { icon: BadgeCheck, title: "Verified reviewers", text: "Reviewers confirm they use the product at work." },
-            { icon: Scale, title: "No pay-to-rate", text: "Vendors reply to reviews but can't edit or remove them." },
-            { icon: Eye, title: "Moderation in public", text: "Our rules, and the reasons for our decisions, are published." },
-            { icon: ShieldCheck, title: "Conflicts declared", text: "Reviews from employees, partners or rivals are rejected." },
-          ].map((r, i) => (
-            <Reveal key={r.title} delay={i * 70} className="spotlight card p-6">
-              <IconTile>
-                <r.icon className="h-5 w-5" aria-hidden="true" />
-              </IconTile>
-              <p className="relative mt-5 font-semibold text-ink-950">{r.title}</p>
-              <p className="relative mt-1.5 text-sm leading-6 text-ink-500">{r.text}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------------- Process ---------------- */
 
-function Process() {
-  const steps = [
-    { icon: Search, title: "Discover", text: "Search or browse by category and industry, then filter to what fits." },
-    { icon: GitCompareArrows, title: "Compare", text: "Line up to four products and see where they really differ." },
-    { icon: Star, title: "Shortlist", text: "Save the few worth a demo and walk in with clear questions." },
-  ];
-  return (
-    <section className="container-site py-20 sm:py-28">
-      <SectionHeader center eyebrow="How it works" title="From long list to" accent="shortlist." />
-      <div className="relative grid gap-6 md:grid-cols-3">
-        <div className="absolute left-[16%] right-[16%] top-8 hidden h-px bg-gradient-to-r from-iris-200 via-aqua-300 to-iris-200 md:block" aria-hidden="true" />
-        {steps.map((s, i) => (
-          <Reveal key={s.title} delay={i * 120} className="relative text-center">
-            <span className="relative mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lift ring-1 ring-ink-150">
-              <s.icon className="h-6 w-6 text-iris-600" aria-hidden="true" />
-              <span className="absolute -right-2 -top-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-ink-950 text-[11px] font-semibold text-white">{i + 1}</span>
-            </span>
-            <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
-            <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-ink-500">{s.text}</p>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Guides ---------------- */
-
-function Guides() {
-  const [lead, ...rest] = GUIDES;
-  return (
-    <section className="border-t border-ink-150/70 bg-white py-20 sm:py-28">
-      <div className="container-site">
-        <SectionHeader
-          eyebrow="Guides"
-          title="Buy software"
-          accent="like a pro."
-          action={
-            <Link to="/guides" className="btn-secondary">
-              All guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          }
-        />
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Reveal>
-            <Link to={`/guides/${lead.slug}`} className="group relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink-950 p-8 text-white shadow-float">
-              <Aurora intensity={0.8} />
-              <div className="bg-grid pointer-events-none absolute inset-0 opacity-[0.12] invert" />
-              <div className="relative">
-                <span className="chip bg-white/15 text-white backdrop-blur">{lead.kind}</span>
-                <h3 className="mt-4 text-2xl font-semibold leading-tight text-white sm:text-3xl">{lead.title}</h3>
-                <p className="mt-3 max-w-md text-ink-300">{lead.excerpt}</p>
-                <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
-                  Read the guide <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </p>
-              </div>
-            </Link>
-          </Reveal>
-          <div className="grid gap-4">
-            {rest.slice(0, 3).map((g, i) => (
-              <Reveal key={g.slug} delay={i * 70}>
-                <Link to={`/guides/${g.slug}`} className="spotlight card card-hover group flex items-center gap-5 p-5">
-                  <span className="relative hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-iris-100 to-aqua-100 font-serif text-3xl italic text-iris-700 sm:inline-flex">{g.readMins}′</span>
-                  <span className="relative min-w-0 flex-1">
-                    <span className="text-xs font-medium text-iris-600">{g.kind}</span>
-                    <span className="mt-1 block font-semibold leading-snug text-ink-950">{g.title}</span>
-                    <span className="mt-1 block text-xs text-ink-400">
-                      {formatDate(g.date)} · {g.readMins} min read
-                    </span>
-                  </span>
-                  <ArrowUpRight className="relative h-5 w-5 shrink-0 text-ink-300 transition group-hover:text-iris-600" aria-hidden="true" />
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------------- Vendor CTA ---------------- */
 
@@ -641,15 +397,10 @@ export default function Home() {
     <>
       <Hero />
       <LogoMarquee />
-      <BuilderSection />
-      <Bento />
       <CategoryExplorer />
       <EditorsPicks />
+      <BuilderSection />
       <Comparisons />
-      <Industries />
-      <Trust />
-      <Process />
-      <Guides />
       <VendorCta />
     </>
   );
