@@ -1,0 +1,3206 @@
+[
+ {
+  "slug": "hubspot-crm",
+  "name": "HubSpot CRM",
+  "vendor": "HubSpot",
+  "category": "crm-software",
+  "categories": [
+   "crm-software",
+   "sales-software"
+  ],
+  "brandColor": "#FF7A59",
+  "icon": "siHubspot",
+  "website": "hubspot.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$20",
+  "priceUnit": "/seat/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "professional-services",
+   "marketing",
+   "real-estate",
+   "education"
+  ],
+  "features": [
+   "Contact management",
+   "Pipeline management",
+   "Sales forecasting",
+   "Sales sequences",
+   "Live chat",
+   "Dashboards",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Starter",
+    "price": "$20/seat/mo"
+   },
+   {
+    "name": "Professional",
+    "price": "$90/seat/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$150/seat/mo"
+   }
+  ]
+ },
+ {
+  "slug": "zoho-crm",
+  "name": "Zoho CRM",
+  "vendor": "Zoho",
+  "category": "crm-software",
+  "categories": [
+   "crm-software",
+   "sales-software"
+  ],
+  "brandColor": "#E42527",
+  "icon": "siZoho",
+  "website": "zoho.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$14",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "professional-services",
+   "manufacturing",
+   "real-estate",
+   "education"
+  ],
+  "features": [
+   "Contact management",
+   "Pipeline management",
+   "Sales forecasting",
+   "Lead scoring",
+   "Dashboards",
+   "Custom reports",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Standard",
+    "price": "$14/user/mo"
+   },
+   {
+    "name": "Professional",
+    "price": "$23/user/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$40/user/mo"
+   }
+  ]
+ },
+ {
+  "slug": "salesforce-sales-cloud",
+  "name": "Salesforce Sales Cloud",
+  "vendor": "Salesforce",
+  "category": "crm-software",
+  "categories": [
+   "crm-software",
+   "sales-software"
+  ],
+  "brandColor": "#00A1E0",
+  "icon": "siSalesforce",
+  "website": "salesforce.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$25",
+  "priceUnit": "/user/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "manufacturing",
+   "healthcare",
+   "professional-services"
+  ],
+  "features": [
+   "Contact management",
+   "Pipeline management",
+   "Sales forecasting",
+   "Lead scoring",
+   "Dashboards",
+   "Custom reports",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "Workflow automation"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "pipedrive",
+  "name": "Pipedrive",
+  "vendor": "Pipedrive",
+  "category": "crm-software",
+  "categories": [
+   "crm-software",
+   "sales-software"
+  ],
+  "brandColor": "#017737",
+  "icon": null,
+  "website": "pipedrive.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$14",
+  "priceUnit": "/seat/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "real-estate",
+   "professional-services",
+   "construction"
+  ],
+  "features": [
+   "Contact management",
+   "Pipeline management",
+   "Sales forecasting",
+   "Dashboards",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "outreach",
+  "name": "Outreach",
+  "vendor": "Outreach",
+  "category": "sales-software",
+  "categories": [
+   "sales-software"
+  ],
+  "brandColor": "#5951FF",
+  "icon": null,
+  "website": "outreach.io",
+  "pricingModel": "quote",
+  "startingPrice": null,
+  "priceUnit": "",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "professional-services",
+   "finance"
+  ],
+  "features": [
+   "Pipeline management",
+   "Sales forecasting",
+   "Sales sequences",
+   "Dashboards",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "apollo-io",
+  "name": "Apollo.io",
+  "vendor": "Apollo.io",
+  "category": "sales-software",
+  "categories": [
+   "sales-software"
+  ],
+  "brandColor": "#2E3A4F",
+  "icon": null,
+  "website": "apollo.io",
+  "pricingModel": "freemium",
+  "startingPrice": "$49",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "professional-services",
+   "marketing"
+  ],
+  "features": [
+   "Contact management",
+   "Pipeline management",
+   "Sales sequences",
+   "Lead scoring",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "asana",
+  "name": "Asana",
+  "vendor": "Asana",
+  "category": "project-management",
+  "categories": [
+   "project-management"
+  ],
+  "brandColor": "#F06A6A",
+  "icon": "siAsana",
+  "website": "asana.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$10.99",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "professional-services",
+   "education"
+  ],
+  "features": [
+   "Task management",
+   "Kanban boards",
+   "Gantt and timelines",
+   "Resource management",
+   "Dashboards",
+   "Single sign-on (SSO)",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Personal",
+    "price": "Free"
+   },
+   {
+    "name": "Starter",
+    "price": "$10.99/user/mo"
+   },
+   {
+    "name": "Advanced",
+    "price": "$24.99/user/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "trello",
+  "name": "Trello",
+  "vendor": "Atlassian",
+  "category": "project-management",
+  "categories": [
+   "project-management"
+  ],
+  "brandColor": "#0079BF",
+  "icon": "siTrello",
+  "website": "trello.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$5",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "education",
+   "marketing",
+   "hospitality"
+  ],
+  "features": [
+   "Task management",
+   "Kanban boards",
+   "API access",
+   "Workflow automation",
+   "Mobile app"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Standard",
+    "price": "$5/user/mo"
+   },
+   {
+    "name": "Premium",
+    "price": "$10/user/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$17.50/user/mo"
+   }
+  ]
+ },
+ {
+  "slug": "monday-com",
+  "name": "monday.com",
+  "vendor": "monday.com",
+  "category": "project-management",
+  "categories": [
+   "project-management"
+  ],
+  "brandColor": "#FF3D57",
+  "icon": null,
+  "website": "monday.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$9",
+  "priceUnit": "/seat/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "construction",
+   "real-estate",
+   "professional-services"
+  ],
+  "features": [
+   "Task management",
+   "Kanban boards",
+   "Gantt and timelines",
+   "Time tracking",
+   "Resource management",
+   "Dashboards",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Basic",
+    "price": "$9/seat/mo"
+   },
+   {
+    "name": "Standard",
+    "price": "$12/seat/mo"
+   },
+   {
+    "name": "Pro",
+    "price": "$19/seat/mo"
+   }
+  ]
+ },
+ {
+  "slug": "clickup",
+  "name": "ClickUp",
+  "vendor": "ClickUp",
+  "category": "project-management",
+  "categories": [
+   "project-management",
+   "collaboration-software"
+  ],
+  "brandColor": "#7B68EE",
+  "icon": "siClickup",
+  "website": "clickup.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$9",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "professional-services",
+   "education"
+  ],
+  "features": [
+   "Task management",
+   "Kanban boards",
+   "Gantt and timelines",
+   "Time tracking",
+   "Resource management",
+   "Team chat",
+   "Wiki and knowledge base",
+   "Dashboards",
+   "API access",
+   "Workflow automation"
+  ],
+  "plans": [
+   {
+    "name": "Free Forever",
+    "price": "Free"
+   },
+   {
+    "name": "Unlimited",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "jira",
+  "name": "Jira",
+  "vendor": "Atlassian",
+  "category": "project-management",
+  "categories": [
+   "project-management"
+  ],
+  "brandColor": "#0052CC",
+  "icon": "siJira",
+  "website": "atlassian.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$9.70",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "professional-services",
+   "manufacturing"
+  ],
+  "features": [
+   "Task management",
+   "Kanban boards",
+   "Gantt and timelines",
+   "Dashboards",
+   "Custom reports",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "Workflow automation",
+   "Mobile app"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Standard",
+    "price": "$9.70/user/mo"
+   },
+   {
+    "name": "Premium",
+    "price": "$19.60/user/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "slack",
+  "name": "Slack",
+  "vendor": "Slack",
+  "category": "collaboration-software",
+  "categories": [
+   "collaboration-software"
+  ],
+  "brandColor": "#4A154B",
+  "icon": "siSlack",
+  "website": "slack.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$7.25",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "Linux",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "professional-services",
+   "marketing",
+   "education",
+   "finance"
+  ],
+  "features": [
+   "Team chat",
+   "File storage and sharing",
+   "Single sign-on (SSO)",
+   "Audit logs",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Pro",
+    "price": "$7.25/user/mo"
+   },
+   {
+    "name": "Business+",
+    "price": "$15/user/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "microsoft-teams",
+  "name": "Microsoft Teams",
+  "vendor": "Microsoft",
+  "category": "collaboration-software",
+  "categories": [
+   "collaboration-software",
+   "video-conferencing"
+  ],
+  "brandColor": "#5059C9",
+  "icon": null,
+  "website": "microsoft.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$4",
+  "priceUnit": "/user/mo",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "education",
+   "healthcare",
+   "finance",
+   "manufacturing"
+  ],
+  "features": [
+   "Team chat",
+   "Video meetings",
+   "File storage and sharing",
+   "Single sign-on (SSO)",
+   "Two-factor authentication",
+   "Audit logs",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "zoom",
+  "name": "Zoom",
+  "vendor": "Zoom",
+  "category": "video-conferencing",
+  "categories": [
+   "video-conferencing",
+   "collaboration-software"
+  ],
+  "brandColor": "#0B5CFF",
+  "icon": "siZoom",
+  "website": "zoom.us",
+  "pricingModel": "freemium",
+  "startingPrice": "$14.16",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "Linux",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "education",
+   "healthcare",
+   "professional-services",
+   "legal"
+  ],
+  "features": [
+   "Team chat",
+   "Video meetings",
+   "File storage and sharing",
+   "Single sign-on (SSO)",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "Free"
+   },
+   {
+    "name": "Pro",
+    "price": "$14.16/user/mo"
+   },
+   {
+    "name": "Business",
+    "price": "$18.33/user/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "notion",
+  "name": "Notion",
+  "vendor": "Notion",
+  "category": "collaboration-software",
+  "categories": [
+   "collaboration-software",
+   "document-management"
+  ],
+  "brandColor": "#191919",
+  "icon": "siNotion",
+  "website": "notion.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$10",
+  "priceUnit": "/seat/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "education",
+   "marketing",
+   "professional-services"
+  ],
+  "features": [
+   "Task management",
+   "Kanban boards",
+   "Gantt and timelines",
+   "File storage and sharing",
+   "Wiki and knowledge base",
+   "Single sign-on (SSO)",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Plus",
+    "price": "$10/seat/mo"
+   },
+   {
+    "name": "Business",
+    "price": "$20/seat/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "confluence",
+  "name": "Confluence",
+  "vendor": "Atlassian",
+  "category": "collaboration-software",
+  "categories": [
+   "collaboration-software",
+   "document-management"
+  ],
+  "brandColor": "#1868DB",
+  "icon": "siConfluence",
+  "website": "atlassian.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$5.78",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "professional-services",
+   "finance",
+   "manufacturing"
+  ],
+  "features": [
+   "File storage and sharing",
+   "Wiki and knowledge base",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Standard",
+    "price": "$5.78/user/mo"
+   },
+   {
+    "name": "Premium",
+    "price": "$11.16/user/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "vendor": "Dropbox",
+  "category": "document-management",
+  "categories": [
+   "document-management",
+   "collaboration-software"
+  ],
+  "brandColor": "#0061FF",
+  "icon": "siDropbox",
+  "website": "dropbox.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$1.99",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "Linux",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "construction",
+   "real-estate",
+   "legal"
+  ],
+  "features": [
+   "File storage and sharing",
+   "Single sign-on (SSO)",
+   "Two-factor authentication",
+   "Audit logs",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "box",
+  "name": "Box",
+  "vendor": "Box",
+  "category": "document-management",
+  "categories": [
+   "document-management",
+   "collaboration-software"
+  ],
+  "brandColor": "#0061D5",
+  "icon": "siBox",
+  "website": "box.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$5",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "legal",
+   "healthcare",
+   "finance",
+   "education"
+  ],
+  "features": [
+   "File storage and sharing",
+   "Single sign-on (SSO)",
+   "Two-factor authentication",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "zapier",
+  "name": "Zapier",
+  "vendor": "Zapier",
+  "category": "workflow-automation",
+  "categories": [
+   "workflow-automation"
+  ],
+  "brandColor": "#FF4F00",
+  "icon": "siZapier",
+  "website": "zapier.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$19.99",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "professional-services",
+   "real-estate"
+  ],
+  "features": [
+   "Single sign-on (SSO)",
+   "Workflow automation",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Professional",
+    "price": "$19.99/mo"
+   },
+   {
+    "name": "Team",
+    "price": "$69/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "make",
+  "name": "Make",
+  "vendor": "Make",
+  "category": "workflow-automation",
+  "categories": [
+   "workflow-automation"
+  ],
+  "brandColor": "#6D00CC",
+  "icon": "siMake",
+  "website": "make.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$9",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "professional-services",
+   "retail"
+  ],
+  "features": [
+   "API access",
+   "Workflow automation",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "n8n",
+  "name": "n8n",
+  "vendor": "n8n",
+  "category": "workflow-automation",
+  "categories": [
+   "workflow-automation"
+  ],
+  "brandColor": "#EA4B71",
+  "icon": "siN8n",
+  "website": "n8n.io",
+  "pricingModel": "freemium",
+  "startingPrice": "€20",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud",
+   "on-premise"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "professional-services",
+   "finance",
+   "marketing"
+  ],
+  "features": [
+   "Single sign-on (SSO)",
+   "API access",
+   "Workflow automation",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "quickbooks-online",
+  "name": "QuickBooks Online",
+  "vendor": "Intuit",
+  "category": "accounting-software",
+  "categories": [
+   "accounting-software"
+  ],
+  "brandColor": "#2CA01C",
+  "icon": "siQuickbooks",
+  "website": "quickbooks.intuit.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$38",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "construction",
+   "retail",
+   "professional-services",
+   "real-estate",
+   "hospitality"
+  ],
+  "features": [
+   "Time tracking",
+   "Invoicing",
+   "Expense tracking",
+   "Bank reconciliation",
+   "Financial reporting",
+   "Inventory tracking",
+   "Purchase orders",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": [
+   {
+    "name": "Simple Start",
+    "price": "$38/mo"
+   },
+   {
+    "name": "Essentials",
+    "price": "$85/mo"
+   },
+   {
+    "name": "Plus",
+    "price": "$140/mo"
+   },
+   {
+    "name": "Advanced",
+    "price": "$340/mo"
+   }
+  ]
+ },
+ {
+  "slug": "xero",
+  "name": "Xero",
+  "vendor": "Xero",
+  "category": "accounting-software",
+  "categories": [
+   "accounting-software"
+  ],
+  "brandColor": "#13B5EA",
+  "icon": "siXero",
+  "website": "xero.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$27",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "retail",
+   "hospitality",
+   "professional-services",
+   "construction"
+  ],
+  "features": [
+   "Invoicing",
+   "Expense tracking",
+   "Bank reconciliation",
+   "Financial reporting",
+   "Inventory tracking",
+   "Purchase orders",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "freshbooks",
+  "name": "FreshBooks",
+  "vendor": "FreshBooks",
+  "category": "accounting-software",
+  "categories": [
+   "accounting-software"
+  ],
+  "brandColor": "#0075DD",
+  "icon": null,
+  "website": "freshbooks.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$23",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small"
+  ],
+  "industries": [
+   "professional-services",
+   "marketing",
+   "legal"
+  ],
+  "features": [
+   "Time tracking",
+   "Invoicing",
+   "Expense tracking",
+   "Bank reconciliation",
+   "Financial reporting",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": [
+   {
+    "name": "Lite",
+    "price": "$23/mo"
+   },
+   {
+    "name": "Plus",
+    "price": "$43/mo"
+   },
+   {
+    "name": "Premium",
+    "price": "$70/mo"
+   },
+   {
+    "name": "Select",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "netsuite",
+  "name": "NetSuite",
+  "vendor": "Oracle NetSuite",
+  "category": "erp-software",
+  "categories": [
+   "erp-software",
+   "inventory-management",
+   "accounting-software"
+  ],
+  "brandColor": "#1F3A5F",
+  "icon": "siNetsuite",
+  "website": "netsuite.com",
+  "pricingModel": "quote",
+  "startingPrice": null,
+  "priceUnit": "",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "manufacturing",
+   "retail",
+   "transportation",
+   "professional-services"
+  ],
+  "features": [
+   "Invoicing",
+   "Bank reconciliation",
+   "Financial reporting",
+   "Inventory tracking",
+   "Purchase orders",
+   "Dashboards",
+   "Custom reports",
+   "Role-based access control",
+   "Audit logs",
+   "API access"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "odoo",
+  "name": "Odoo",
+  "vendor": "Odoo",
+  "category": "erp-software",
+  "categories": [
+   "erp-software",
+   "inventory-management",
+   "accounting-software"
+  ],
+  "brandColor": "#714B67",
+  "icon": "siOdoo",
+  "website": "odoo.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$31.10",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud",
+   "on-premise"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "manufacturing",
+   "retail",
+   "transportation",
+   "construction"
+  ],
+  "features": [
+   "Contact management",
+   "Pipeline management",
+   "Invoicing",
+   "Bank reconciliation",
+   "Financial reporting",
+   "Inventory tracking",
+   "Purchase orders",
+   "Employee records",
+   "Dashboards",
+   "API access"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "zoho-inventory",
+  "name": "Zoho Inventory",
+  "vendor": "Zoho",
+  "category": "inventory-management",
+  "categories": [
+   "inventory-management"
+  ],
+  "brandColor": "#089949",
+  "icon": "siZoho",
+  "website": "zoho.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$29",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "retail",
+   "manufacturing",
+   "transportation"
+  ],
+  "features": [
+   "Invoicing",
+   "Inventory tracking",
+   "Purchase orders",
+   "Custom reports",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "cin7",
+  "name": "Cin7",
+  "vendor": "Cin7",
+  "category": "inventory-management",
+  "categories": [
+   "inventory-management"
+  ],
+  "brandColor": "#0E4D92",
+  "icon": null,
+  "website": "cin7.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$349",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "retail",
+   "manufacturing",
+   "transportation"
+  ],
+  "features": [
+   "Inventory tracking",
+   "Purchase orders",
+   "Dashboards",
+   "Custom reports",
+   "API access"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "bamboohr",
+  "name": "BambooHR",
+  "vendor": "BambooHR",
+  "category": "hr-software",
+  "categories": [
+   "hr-software",
+   "recruiting-software",
+   "payroll-software"
+  ],
+  "brandColor": "#73C41D",
+  "icon": null,
+  "website": "bamboohr.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$10",
+  "priceUnit": "/employee/mo",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "professional-services",
+   "healthcare",
+   "education",
+   "hospitality"
+  ],
+  "features": [
+   "Employee records",
+   "Payroll processing",
+   "Applicant tracking",
+   "Time-off management",
+   "Custom reports",
+   "Single sign-on (SSO)",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "gusto",
+  "name": "Gusto",
+  "vendor": "Gusto",
+  "category": "payroll-software",
+  "categories": [
+   "payroll-software",
+   "hr-software"
+  ],
+  "brandColor": "#F45D48",
+  "icon": "siGusto",
+  "website": "gusto.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$49",
+  "priceUnit": "/mo + $6/person",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "hospitality",
+   "retail",
+   "professional-services",
+   "construction"
+  ],
+  "features": [
+   "Time tracking",
+   "Employee records",
+   "Payroll processing",
+   "Time-off management",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "adp-workforce-now",
+  "name": "ADP Workforce Now",
+  "vendor": "ADP",
+  "category": "payroll-software",
+  "categories": [
+   "payroll-software",
+   "hr-software"
+  ],
+  "brandColor": "#D0271D",
+  "icon": "siAdp",
+  "website": "adp.com",
+  "pricingModel": "quote",
+  "startingPrice": null,
+  "priceUnit": "",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "manufacturing",
+   "healthcare",
+   "transportation",
+   "retail"
+  ],
+  "features": [
+   "Time tracking",
+   "Employee records",
+   "Payroll processing",
+   "Time-off management",
+   "Custom reports",
+   "Role-based access control",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "greenhouse",
+  "name": "Greenhouse",
+  "vendor": "Greenhouse",
+  "category": "recruiting-software",
+  "categories": [
+   "recruiting-software",
+   "hr-software"
+  ],
+  "brandColor": "#24A47F",
+  "icon": "siGreenhouse",
+  "website": "greenhouse.com",
+  "pricingModel": "quote",
+  "startingPrice": null,
+  "priceUnit": "",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "professional-services",
+   "finance",
+   "healthcare"
+  ],
+  "features": [
+   "Applicant tracking",
+   "Custom reports",
+   "Single sign-on (SSO)",
+   "API access",
+   "Workflow automation"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "workable",
+  "name": "Workable",
+  "vendor": "Workable",
+  "category": "recruiting-software",
+  "categories": [
+   "recruiting-software",
+   "hr-software"
+  ],
+  "brandColor": "#00756A",
+  "icon": null,
+  "website": "workable.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$299",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "hospitality",
+   "retail",
+   "professional-services"
+  ],
+  "features": [
+   "Employee records",
+   "Applicant tracking",
+   "Time-off management",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "hubspot-marketing-hub",
+  "name": "HubSpot Marketing Hub",
+  "vendor": "HubSpot",
+  "category": "marketing-automation",
+  "categories": [
+   "marketing-automation",
+   "email-marketing"
+  ],
+  "brandColor": "#FF5C35",
+  "icon": "siHubspot",
+  "website": "hubspot.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$20",
+  "priceUnit": "/seat/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "professional-services",
+   "education",
+   "healthcare"
+  ],
+  "features": [
+   "Lead scoring",
+   "Email campaigns",
+   "Marketing automation",
+   "Landing pages and forms",
+   "Audience segmentation",
+   "A/B testing",
+   "Dashboards",
+   "Custom reports",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Starter",
+    "price": "$20/seat/mo"
+   },
+   {
+    "name": "Professional",
+    "price": "$800/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$3,600/mo"
+   }
+  ]
+ },
+ {
+  "slug": "activecampaign",
+  "name": "ActiveCampaign",
+  "vendor": "ActiveCampaign",
+  "category": "marketing-automation",
+  "categories": [
+   "marketing-automation",
+   "email-marketing"
+  ],
+  "brandColor": "#356AE6",
+  "icon": null,
+  "website": "activecampaign.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$15",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "marketing",
+   "retail",
+   "education",
+   "professional-services"
+  ],
+  "features": [
+   "Contact management",
+   "Pipeline management",
+   "Lead scoring",
+   "Email campaigns",
+   "Marketing automation",
+   "Landing pages and forms",
+   "Audience segmentation",
+   "A/B testing",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Starter",
+    "price": "$15/mo"
+   },
+   {
+    "name": "Plus",
+    "price": "$49/mo"
+   },
+   {
+    "name": "Pro",
+    "price": "$79/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$145/mo"
+   }
+  ]
+ },
+ {
+  "slug": "mailchimp",
+  "name": "Mailchimp",
+  "vendor": "Intuit",
+  "category": "email-marketing",
+  "categories": [
+   "email-marketing",
+   "marketing-automation"
+  ],
+  "brandColor": "#FFE01B",
+  "icon": "siMailchimp",
+  "website": "mailchimp.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$13",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "retail",
+   "hospitality",
+   "marketing",
+   "education"
+  ],
+  "features": [
+   "Email campaigns",
+   "Marketing automation",
+   "Landing pages and forms",
+   "Audience segmentation",
+   "A/B testing",
+   "Dashboards",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Essentials",
+    "price": "$13/mo"
+   },
+   {
+    "name": "Standard",
+    "price": "$20/mo"
+   },
+   {
+    "name": "Premium",
+    "price": "$350/mo"
+   }
+  ]
+ },
+ {
+  "slug": "brevo",
+  "name": "Brevo",
+  "vendor": "Brevo",
+  "category": "email-marketing",
+  "categories": [
+   "email-marketing",
+   "marketing-automation"
+  ],
+  "brandColor": "#0B996E",
+  "icon": "siBrevo",
+  "website": "brevo.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$9",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "retail",
+   "hospitality",
+   "education"
+  ],
+  "features": [
+   "Contact management",
+   "Email campaigns",
+   "Marketing automation",
+   "Landing pages and forms",
+   "Audience segmentation",
+   "A/B testing",
+   "Live chat",
+   "API access"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "klaviyo",
+  "name": "Klaviyo",
+  "vendor": "Klaviyo",
+  "category": "email-marketing",
+  "categories": [
+   "email-marketing",
+   "marketing-automation"
+  ],
+  "brandColor": "#232426",
+  "icon": null,
+  "website": "klaviyo.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$20",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "retail",
+   "marketing",
+   "hospitality"
+  ],
+  "features": [
+   "Email campaigns",
+   "Marketing automation",
+   "Audience segmentation",
+   "A/B testing",
+   "Dashboards",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Email",
+    "price": "$20/mo"
+   },
+   {
+    "name": "Email and SMS",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "zendesk",
+  "name": "Zendesk",
+  "vendor": "Zendesk",
+  "category": "help-desk",
+  "categories": [
+   "help-desk",
+   "customer-support",
+   "ai-chatbots"
+  ],
+  "brandColor": "#03363D",
+  "icon": "siZendesk",
+  "website": "zendesk.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$19",
+  "priceUnit": "/agent/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "retail",
+   "finance",
+   "hospitality",
+   "transportation"
+  ],
+  "features": [
+   "Ticketing",
+   "Live chat",
+   "Chatbots",
+   "Help center",
+   "Dashboards",
+   "Custom reports",
+   "Single sign-on (SSO)",
+   "Role-based access control",
+   "API access",
+   "Workflow automation"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "freshdesk",
+  "name": "Freshdesk",
+  "vendor": "Freshworks",
+  "category": "help-desk",
+  "categories": [
+   "help-desk",
+   "customer-support"
+  ],
+  "brandColor": "#25C16F",
+  "icon": null,
+  "website": "freshworks.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$19",
+  "priceUnit": "/agent/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "retail",
+   "education",
+   "transportation",
+   "hospitality"
+  ],
+  "features": [
+   "Ticketing",
+   "Live chat",
+   "Chatbots",
+   "Help center",
+   "Dashboards",
+   "Custom reports",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "intercom",
+  "name": "Intercom",
+  "vendor": "Intercom",
+  "category": "customer-support",
+  "categories": [
+   "customer-support",
+   "ai-chatbots",
+   "help-desk"
+  ],
+  "brandColor": "#1F8DED",
+  "icon": "siIntercom",
+  "website": "intercom.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$29",
+  "priceUnit": "/seat/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "retail",
+   "education"
+  ],
+  "features": [
+   "Ticketing",
+   "Live chat",
+   "Chatbots",
+   "Help center",
+   "Dashboards",
+   "API access",
+   "Workflow automation",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "tidio",
+  "name": "Tidio",
+  "vendor": "Tidio",
+  "category": "ai-chatbots",
+  "categories": [
+   "ai-chatbots",
+   "customer-support"
+  ],
+  "brandColor": "#0566FF",
+  "icon": null,
+  "website": "tidio.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$33",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "retail",
+   "hospitality",
+   "real-estate"
+  ],
+  "features": [
+   "Ticketing",
+   "Live chat",
+   "Chatbots",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "tableau",
+  "name": "Tableau",
+  "vendor": "Tableau",
+  "category": "business-intelligence",
+  "categories": [
+   "business-intelligence",
+   "analytics"
+  ],
+  "brandColor": "#E97627",
+  "icon": "siTableau",
+  "website": "tableau.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$15",
+  "priceUnit": "/user/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud",
+   "on-premise"
+  ],
+  "platforms": [
+   "Web",
+   "Windows",
+   "macOS",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "healthcare",
+   "retail",
+   "education"
+  ],
+  "features": [
+   "Dashboards",
+   "Custom reports",
+   "Role-based access control",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Creator",
+    "price": "$75/user/mo"
+   },
+   {
+    "name": "Explorer",
+    "price": "$42/user/mo"
+   },
+   {
+    "name": "Viewer",
+    "price": "$15/user/mo"
+   }
+  ]
+ },
+ {
+  "slug": "microsoft-power-bi",
+  "name": "Microsoft Power BI",
+  "vendor": "Microsoft",
+  "category": "business-intelligence",
+  "categories": [
+   "business-intelligence",
+   "analytics"
+  ],
+  "brandColor": "#F2C811",
+  "icon": null,
+  "website": "microsoft.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$14",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud",
+   "on-premise"
+  ],
+  "platforms": [
+   "Web",
+   "Windows",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "manufacturing",
+   "healthcare",
+   "retail",
+   "construction"
+  ],
+  "features": [
+   "Dashboards",
+   "Custom reports",
+   "Single sign-on (SSO)",
+   "Role-based access control",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Power BI Desktop",
+    "price": "Free"
+   },
+   {
+    "name": "Pro",
+    "price": "$14/user/mo"
+   },
+   {
+    "name": "Premium Per User",
+    "price": "$24/user/mo"
+   }
+  ]
+ },
+ {
+  "slug": "looker-studio",
+  "name": "Looker Studio",
+  "vendor": "Google",
+  "category": "business-intelligence",
+  "categories": [
+   "business-intelligence",
+   "analytics"
+  ],
+  "brandColor": "#4285F4",
+  "icon": "siLooker",
+  "website": "lookerstudio.google.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$9",
+  "priceUnit": "/user/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "marketing",
+   "retail",
+   "education"
+  ],
+  "features": [
+   "Dashboards",
+   "Custom reports"
+  ],
+  "plans": [
+   {
+    "name": "Looker Studio",
+    "price": "Free"
+   },
+   {
+    "name": "Looker Studio Pro",
+    "price": "$9/user/project/mo"
+   }
+  ]
+ },
+ {
+  "slug": "google-analytics",
+  "name": "Google Analytics",
+  "vendor": "Google",
+  "category": "analytics",
+  "categories": [
+   "analytics"
+  ],
+  "brandColor": "#E37400",
+  "icon": "siGoogleanalytics",
+  "website": "marketingplatform.google.com",
+  "pricingModel": "freemium",
+  "startingPrice": null,
+  "priceUnit": "",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "retail",
+   "hospitality",
+   "education"
+  ],
+  "features": [
+   "Audience segmentation",
+   "Dashboards",
+   "Custom reports",
+   "Product and event analytics",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": [
+   {
+    "name": "Google Analytics",
+    "price": "Free"
+   },
+   {
+    "name": "Google Analytics 360",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "mixpanel",
+  "name": "Mixpanel",
+  "vendor": "Mixpanel",
+  "category": "analytics",
+  "categories": [
+   "analytics"
+  ],
+  "brandColor": "#7856FF",
+  "icon": "siMixpanel",
+  "website": "mixpanel.com",
+  "pricingModel": "freemium",
+  "startingPrice": null,
+  "priceUnit": "",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "education",
+   "retail"
+  ],
+  "features": [
+   "Audience segmentation",
+   "Dashboards",
+   "Custom reports",
+   "Product and event analytics",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "amplitude",
+  "name": "Amplitude",
+  "vendor": "Amplitude",
+  "category": "analytics",
+  "categories": [
+   "analytics"
+  ],
+  "brandColor": "#1E61F0",
+  "icon": null,
+  "website": "amplitude.com",
+  "pricingModel": "freemium",
+  "startingPrice": null,
+  "priceUnit": "",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "retail",
+   "healthcare"
+  ],
+  "features": [
+   "Audience segmentation",
+   "A/B testing",
+   "Dashboards",
+   "Custom reports",
+   "Product and event analytics",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "shopify",
+  "name": "Shopify",
+  "vendor": "Shopify",
+  "category": "ecommerce",
+  "categories": [
+   "ecommerce"
+  ],
+  "brandColor": "#95BF47",
+  "icon": "siShopify",
+  "website": "shopify.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$29",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "retail",
+   "hospitality",
+   "manufacturing"
+  ],
+  "features": [
+   "Inventory tracking",
+   "Dashboards",
+   "API access",
+   "Mobile app",
+   "AI assistant",
+   "Online storefront",
+   "Payment processing",
+   "Drag-and-drop site builder",
+   "SEO tools"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "woocommerce",
+  "name": "WooCommerce",
+  "vendor": "Automattic",
+  "category": "ecommerce",
+  "categories": [
+   "ecommerce"
+  ],
+  "brandColor": "#7F54B3",
+  "icon": "siWoocommerce",
+  "website": "woocommerce.com",
+  "pricingModel": "free",
+  "startingPrice": "$29",
+  "priceUnit": "/yr",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud",
+   "on-premise"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid"
+  ],
+  "industries": [
+   "retail",
+   "education",
+   "hospitality"
+  ],
+  "features": [
+   "Inventory tracking",
+   "API access",
+   "Mobile app",
+   "Online storefront",
+   "Payment processing",
+   "SEO tools"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "wix",
+  "name": "Wix",
+  "vendor": "Wix",
+  "category": "website-builders",
+  "categories": [
+   "website-builders",
+   "ecommerce"
+  ],
+  "brandColor": "#116DFF",
+  "icon": "siWix",
+  "website": "wix.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$17",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small"
+  ],
+  "industries": [
+   "hospitality",
+   "real-estate",
+   "retail",
+   "professional-services"
+  ],
+  "features": [
+   "Email campaigns",
+   "Mobile app",
+   "AI assistant",
+   "Online storefront",
+   "Payment processing",
+   "Drag-and-drop site builder",
+   "SEO tools"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "squarespace",
+  "name": "Squarespace",
+  "vendor": "Squarespace",
+  "category": "website-builders",
+  "categories": [
+   "website-builders",
+   "ecommerce"
+  ],
+  "brandColor": "#121212",
+  "icon": "siSquarespace",
+  "website": "squarespace.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$19",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android"
+  ],
+  "sizes": [
+   "solo",
+   "small"
+  ],
+  "industries": [
+   "hospitality",
+   "professional-services",
+   "retail"
+  ],
+  "features": [
+   "Email campaigns",
+   "Mobile app",
+   "Online storefront",
+   "Payment processing",
+   "Drag-and-drop site builder",
+   "SEO tools"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "webflow",
+  "name": "Webflow",
+  "vendor": "Webflow",
+  "category": "website-builders",
+  "categories": [
+   "website-builders"
+  ],
+  "brandColor": "#4353FF",
+  "icon": "siWebflow",
+  "website": "webflow.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$15",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "marketing",
+   "professional-services"
+  ],
+  "features": [
+   "Role-based access control",
+   "API access",
+   "AI assistant",
+   "Online storefront",
+   "Drag-and-drop site builder",
+   "SEO tools"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "crowdstrike-falcon",
+  "name": "CrowdStrike Falcon",
+  "vendor": "CrowdStrike",
+  "category": "cybersecurity",
+  "categories": [
+   "cybersecurity"
+  ],
+  "brandColor": "#E3001B",
+  "icon": null,
+  "website": "crowdstrike.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$59.99",
+  "priceUnit": "/device/yr",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "Windows",
+   "macOS",
+   "Linux",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "healthcare",
+   "manufacturing",
+   "legal"
+  ],
+  "features": [
+   "Dashboards",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "okta",
+  "name": "Okta",
+  "vendor": "Okta",
+  "category": "cybersecurity",
+  "categories": [
+   "cybersecurity"
+  ],
+  "brandColor": "#007DC1",
+  "icon": "siOkta",
+  "website": "okta.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$6",
+  "priceUnit": "/user/mo",
+  "freePlan": false,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "healthcare",
+   "education",
+   "professional-services"
+  ],
+  "features": [
+   "Single sign-on (SSO)",
+   "Two-factor authentication",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "Workflow automation",
+   "Mobile app"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "1password",
+  "name": "1Password",
+  "vendor": "1Password",
+  "category": "cybersecurity",
+  "categories": [
+   "cybersecurity"
+  ],
+  "brandColor": "#0572EC",
+  "icon": "si1password",
+  "website": "1password.com",
+  "pricingModel": "subscription",
+  "startingPrice": "$3.99",
+  "priceUnit": "/mo",
+  "freePlan": false,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "Windows",
+   "macOS",
+   "Linux",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "professional-services",
+   "legal",
+   "finance",
+   "marketing"
+  ],
+  "features": [
+   "Single sign-on (SSO)",
+   "Two-factor authentication",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "Mobile app"
+  ],
+  "plans": [
+   {
+    "name": "Business",
+    "price": "$8.99/user/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "mongodb-atlas",
+  "name": "MongoDB Atlas",
+  "vendor": "MongoDB",
+  "category": "database-software",
+  "categories": [
+   "database-software"
+  ],
+  "brandColor": "#00684A",
+  "icon": "siMongodb",
+  "website": "mongodb.com",
+  "pricingModel": "usage",
+  "startingPrice": "$8",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "healthcare",
+   "retail"
+  ],
+  "features": [
+   "Dashboards",
+   "Single sign-on (SSO)",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "supabase",
+  "name": "Supabase",
+  "vendor": "Supabase",
+  "category": "database-software",
+  "categories": [
+   "database-software"
+  ],
+  "brandColor": "#3ECF8E",
+  "icon": "siSupabase",
+  "website": "supabase.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$25",
+  "priceUnit": "/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud",
+   "on-premise"
+  ],
+  "platforms": [
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "solo",
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "education",
+   "healthcare",
+   "retail"
+  ],
+  "features": [
+   "Dashboards",
+   "Single sign-on (SSO)",
+   "Two-factor authentication",
+   "Role-based access control",
+   "API access",
+   "AI assistant"
+  ],
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Price on request"
+   }
+  ]
+ },
+ {
+  "slug": "datadog",
+  "name": "Datadog",
+  "vendor": "Datadog",
+  "category": "cloud-management",
+  "categories": [
+   "cloud-management"
+  ],
+  "brandColor": "#632CA6",
+  "icon": "siDatadog",
+  "website": "datadoghq.com",
+  "pricingModel": "usage",
+  "startingPrice": "$15",
+  "priceUnit": "/host/mo",
+  "freePlan": true,
+  "freeTrial": true,
+  "deployments": [
+   "cloud"
+  ],
+  "platforms": [
+   "Web",
+   "iOS",
+   "Android",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "retail",
+   "transportation"
+  ],
+  "features": [
+   "Dashboards",
+   "Custom reports",
+   "Single sign-on (SSO)",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "Mobile app",
+   "AI assistant"
+  ],
+  "plans": []
+ },
+ {
+  "slug": "terraform",
+  "name": "Terraform",
+  "vendor": "HashiCorp",
+  "category": "cloud-management",
+  "categories": [
+   "cloud-management"
+  ],
+  "brandColor": "#7B42BC",
+  "icon": "siTerraform",
+  "website": "hashicorp.com",
+  "pricingModel": "freemium",
+  "startingPrice": "$0.10",
+  "priceUnit": "/resource/mo",
+  "freePlan": true,
+  "freeTrial": null,
+  "deployments": [
+   "cloud",
+   "on-premise"
+  ],
+  "platforms": [
+   "Windows",
+   "macOS",
+   "Linux",
+   "Web",
+   "API"
+  ],
+  "sizes": [
+   "small",
+   "mid",
+   "enterprise"
+  ],
+  "industries": [
+   "finance",
+   "professional-services",
+   "transportation"
+  ],
+  "features": [
+   "Single sign-on (SSO)",
+   "Role-based access control",
+   "Audit logs",
+   "API access",
+   "Workflow automation"
+  ],
+  "plans": []
+ }
+]

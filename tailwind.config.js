@@ -1,10 +1,75 @@
-
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
-  theme: { extend: {} },
-  plugins: [],
-  fontFamily: {
-           opensans: ['"Open Sans"', "sans-serif"],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
       },
-}
+      colors: {
+        canvas: "#faf9f6",
+        ink: {
+          50: "#f6f6f9",
+          100: "#eeeef3",
+          150: "#e5e5ec",
+          200: "#d8d9e2",
+          300: "#b7b9c8",
+          400: "#8d90a3",
+          500: "#6a6d82",
+          600: "#4e5166",
+          700: "#383a4d",
+          800: "#232538",
+          900: "#151726",
+          950: "#0b0c17",
+        },
+        iris: {
+          50: "#f2f2ff",
+          100: "#e6e5ff",
+          200: "#cfcdff",
+          300: "#acaaff",
+          400: "#8984fd",
+          500: "#6c64f6",
+          600: "#5a49e8",
+          700: "#4a39cb",
+          800: "#3d30a3",
+        },
+        aqua: { 50: "#ebfcff", 100: "#cdf6fd", 300: "#7ee3f5", 400: "#2fcbe6", 500: "#0caccb", 600: "#0b88a5" },
+        ember: { 50: "#fff8ea", 100: "#feedc6", 300: "#fbd078", 400: "#f6b236", 500: "#e8950f", 600: "#c2730a", 700: "#9a590e" },
+        mint: { 50: "#ebfcf4", 100: "#d0f8e5", 300: "#7ce3b8", 400: "#35cf92", 500: "#12b47a", 600: "#079263", 700: "#077452" },
+        rose: { 50: "#fff1f3", 400: "#fb7189", 500: "#f2445f" },
+      },
+      maxWidth: { site: "80rem" },
+      boxShadow: {
+        soft: "0 1px 2px rgba(11,12,23,.04), 0 2px 8px -2px rgba(11,12,23,.05)",
+        card: "0 1px 2px rgba(11,12,23,.04), 0 8px 24px -12px rgba(11,12,23,.10)",
+        lift: "0 2px 4px rgba(11,12,23,.04), 0 24px 48px -16px rgba(74,57,203,.22)",
+        float: "0 30px 80px -24px rgba(11,12,23,.28)",
+      },
+      keyframes: {
+        aurora: {
+          "0%,100%": { transform: "translate3d(0,0,0) scale(1)" },
+          "33%": { transform: "translate3d(6%,-4%,0) scale(1.08)" },
+          "66%": { transform: "translate3d(-5%,5%,0) scale(0.96)" },
+        },
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+        shimmer: { from: { backgroundPosition: "200% 0" }, to: { backgroundPosition: "-200% 0" } },
+        "fade-up": { from: { opacity: 0, transform: "translateY(14px)" }, to: { opacity: 1, transform: "none" } },
+        "spin-slow": { to: { transform: "rotate(360deg)" } },
+        pulseRing: { "0%": { transform: "scale(.9)", opacity: 0.7 }, "100%": { transform: "scale(1.6)", opacity: 0 } },
+      },
+      animation: {
+        aurora: "aurora 18s ease-in-out infinite",
+        marquee: "marquee 55s linear infinite",
+        float: "float 6s ease-in-out infinite",
+        shimmer: "shimmer 6s linear infinite",
+        "fade-up": "fade-up .6s cubic-bezier(.2,.7,.2,1) both",
+        "spin-slow": "spin-slow 40s linear infinite",
+        "pulse-ring": "pulseRing 2.2s cubic-bezier(.2,.7,.2,1) infinite",
+      },
+    },
+  },
+  plugins: [],
+};
