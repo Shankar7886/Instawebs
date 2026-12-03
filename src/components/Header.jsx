@@ -13,6 +13,7 @@ const NAV = [
   { to: "/guides", label: "Guides" },
   { to: "/reviews", label: "Reviews" },
   { to: "/vendors", label: "For vendors" },
+  { to: "/about", label: "About" },
 ];
 
 function MegaMenu({ onNavigate }) {
