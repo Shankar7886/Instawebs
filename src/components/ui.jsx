@@ -20,13 +20,13 @@ export function LogoMark({ className = "h-8 w-8", light = false }) {
           {light ? (
             <>
               <stop offset="0" stopColor="#ffffff" />
-              <stop offset="1" stopColor="#b7b9c8" />
+              <stop offset="1" stopColor="#bcb6aa" />
             </>
           ) : (
             <>
-              <stop offset="0" stopColor="#0b0c17" />
-              <stop offset="0.6" stopColor="#383a4d" />
-              <stop offset="1" stopColor="#8d90a3" />
+              <stop offset="0" stopColor="#1a2124" />
+              <stop offset="0.6" stopColor="#3c3a35" />
+              <stop offset="1" stopColor="#918b80" />
             </>
           )}
         </linearGradient>
@@ -68,7 +68,7 @@ export function ProductMark({ product, size = "md", className = "" }) {
     const veryLight = ["ffe01b", "f2c811", "ffffff"].includes(hex);
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center shadow-[0_1px_2px_rgba(11,12,23,.06),0_6px_16px_-8px_rgba(11,12,23,.25)] ring-1 ring-ink-900/[0.07] ${veryLight ? "bg-ink-950" : "bg-white"} ${dims} ${className}`}
+        className={`inline-flex shrink-0 items-center justify-center shadow-[0_1px_2px_rgba(26,33,36,.06),0_6px_16px_-8px_rgba(26,33,36,.25)] ring-1 ring-ink-900/[0.07] ${veryLight ? "bg-ink-950" : "bg-white"} ${dims} ${className}`}
         aria-hidden="true"
       >
         <svg viewBox="0 0 24 24" className="h-full w-full" fill={`#${hex}`}>
@@ -79,7 +79,7 @@ export function ProductMark({ product, size = "md", className = "" }) {
   }
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center font-semibold tracking-tight text-white shadow-[0_6px_16px_-8px_rgba(11,12,23,.35)] ring-1 ring-ink-900/[0.07] ${dims} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center font-semibold tracking-tight text-white shadow-[0_6px_16px_-8px_rgba(26,33,36,.35)] ring-1 ring-ink-900/[0.07] ${dims} ${className}`}
       style={{ background: `linear-gradient(140deg, color-mix(in srgb, ${product.brandColor} 85%, #fff), color-mix(in srgb, ${product.brandColor} 70%, #000))` }}
       aria-hidden="true"
     >
@@ -168,7 +168,7 @@ export function Aurora({ className = "", intensity = 1 }) {
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
       <div className="absolute -left-[8%] -top-[35%] h-[75%] w-[55%] animate-aurora rounded-full bg-iris-300 blur-[110px]" style={{ opacity: 0.45 * intensity }} />
       <div className="absolute -right-[8%] -top-[25%] h-[65%] w-[48%] animate-aurora rounded-full bg-aqua-300 blur-[120px] [animation-delay:-6s]" style={{ opacity: 0.4 * intensity }} />
-      <div className="absolute left-[35%] top-[10%] h-[45%] w-[35%] animate-aurora rounded-full bg-[#f5c4ff] blur-[120px] [animation-delay:-12s]" style={{ opacity: 0.4 * intensity }} />
+      <div className="absolute left-[35%] top-[10%] h-[45%] w-[35%] animate-aurora rounded-full bg-[#f3e3c8] blur-[120px] [animation-delay:-12s]" style={{ opacity: 0.4 * intensity }} />
       <div className="absolute bottom-[-20%] left-[10%] h-[40%] w-[40%] animate-aurora rounded-full bg-ember-100 blur-[120px] [animation-delay:-3s]" style={{ opacity: 0.6 * intensity }} />
     </div>
   );

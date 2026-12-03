@@ -45,7 +45,7 @@ function HeroSearch() {
       }}
       className="group relative"
     >
-      <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-iris-300 via-[#f5c4ff] to-aqua-300 opacity-40 blur-lg transition-opacity duration-500 group-focus-within:opacity-80" />
+      <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-iris-300 via-[#f3e3c8] to-aqua-300 opacity-40 blur-lg transition-opacity duration-500 group-focus-within:opacity-80" />
       <div className="relative flex items-center gap-2 rounded-full border border-white bg-white/90 p-2 shadow-float backdrop-blur-xl">
         <Search className="ml-3 h-5 w-5 shrink-0 text-ink-400" aria-hidden="true" />
         <label htmlFor="hero-search" className="sr-only">
@@ -116,7 +116,7 @@ function Hero() {
                   setScene(i);
                   setPaused(true);
                 }}
-                className={`relative shrink-0 overflow-hidden whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] transition-colors ${i === scene ? "border-ink-950 bg-ink-950 text-white" : "border-ink-150 bg-white/70 text-ink-600 backdrop-blur hover:border-ink-300 hover:text-ink-950"}`}
+                className={`relative shrink-0 overflow-hidden whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] transition-colors ${i === scene ? "border-iris-700 bg-iris-700 text-white" : "border-ink-150 bg-white/70 text-ink-600 backdrop-blur hover:border-ink-300 hover:text-ink-950"}`}
               >
                 {s.word.replace(/^\w/, (c) => c.toUpperCase())}
                 {i === scene && !paused && (
@@ -222,7 +222,7 @@ function CategoryExplorer() {
               type="button"
               onClick={() => setGroup(g.id)}
               aria-pressed={group === g.id}
-              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${group === g.id ? "bg-ink-950 text-white shadow-card" : "border border-ink-150 bg-white text-ink-600 hover:border-ink-300"}`}
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${group === g.id ? "bg-iris-700 text-white shadow-card" : "border border-ink-150 bg-white text-ink-600 hover:border-ink-300"}`}
             >
               {g.name}
             </button>
@@ -297,19 +297,19 @@ function EditorsPicks() {
 
 function Comparisons() {
   return (
-    <section className="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-32">
-      <Aurora intensity={0.55} />
-      <div className="bg-grid pointer-events-none absolute inset-0 opacity-[0.12] invert" />
+    <section className="relative overflow-hidden border-y border-ink-150/70 bg-gradient-to-b from-iris-50/70 via-canvas to-aqua-50/60 py-24 sm:py-32">
+      <Aurora intensity={0.45} />
+      <div className="bg-grid mask-radial pointer-events-none absolute inset-0 opacity-70" />
       <div className="container-site relative">
         <Reveal className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow mb-4 text-iris-300">Head to head</p>
-            <h2 className="text-3xl font-semibold text-white sm:text-4xl lg:text-[2.75rem]">
-              Popular <span className="serif-accent text-iris-200">comparisons.</span>
+            <p className="eyebrow mb-4">Head to head</p>
+            <h2 className="text-3xl font-semibold sm:text-4xl lg:text-[2.75rem]">
+              Popular <span className="serif-accent text-gradient">comparisons.</span>
             </h2>
-            <p className="mt-4 text-lg text-ink-300">The matchups buyers ask about most, ready to open in one click.</p>
+            <p className="mt-4 text-lg text-ink-500">The matchups buyers ask about most, ready to open in one click.</p>
           </div>
-          <Link to="/compare" className="btn bg-white text-ink-950 hover:bg-ink-100">
+          <Link to="/compare" className="btn-primary">
             Build your own <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Reveal>
@@ -320,7 +320,7 @@ function Comparisons() {
               <Reveal key={slugs.join()} delay={i * 50}>
                 <Link
                   to={`/compare?p=${slugs.join(",")}`}
-                  className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]"
+                  className="spotlight card card-hover group flex h-full flex-col p-5"
                 >
                   <div className="flex items-center">
                     {items.map((p, j) => (
@@ -330,10 +330,10 @@ function Comparisons() {
                       </span>
                     ))}
                   </div>
-                  <p className="mt-5 flex-1 text-sm font-medium leading-6 text-white">{items.map((p) => p.name).join(" vs ")}</p>
+                  <p className="relative mt-5 flex-1 text-sm font-medium leading-6 text-ink-950">{items.map((p) => p.name).join(" vs ")}</p>
                   <p className="mt-3 flex items-center justify-between text-xs text-ink-400">
                     {categoryBySlug(items[0].category).name}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:text-iris-600" aria-hidden="true" />
                   </p>
                 </Link>
               </Reveal>

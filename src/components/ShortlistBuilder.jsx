@@ -49,7 +49,7 @@ export default function ShortlistBuilder() {
   return (
     <LayoutGroup id="builder">
       <div className="relative mx-auto max-w-6xl">
-        <div className="absolute -inset-x-8 -bottom-12 top-12 -z-10 rounded-[3rem] bg-gradient-to-r from-iris-300 via-[#f0c7ff] to-aqua-300 opacity-45 blur-3xl" aria-hidden="true" />
+        <div className="absolute -inset-x-8 -bottom-12 top-12 -z-10 rounded-[3rem] bg-gradient-to-r from-iris-300 via-[#f1e2c9] to-aqua-300 opacity-45 blur-3xl" aria-hidden="true" />
         <div className="rounded-[26px] border border-white/80 bg-white/55 p-2 shadow-float backdrop-blur-xl">
           <div className="overflow-hidden rounded-[20px] border border-ink-150 bg-white">
             {/* toolbar */}
@@ -73,7 +73,7 @@ export default function ShortlistBuilder() {
                     aria-pressed={tab === t.id}
                     className="relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] transition-colors"
                   >
-                    {tab === t.id && <motion.span layoutId="builder-tab" transition={spring} className="absolute inset-0 rounded-full bg-ink-950 shadow-card" />}
+                    {tab === t.id && <motion.span layoutId="builder-tab" transition={spring} className="absolute inset-0 rounded-full bg-iris-700 shadow-card" />}
                     <span className={`relative ${tab === t.id ? "text-white" : "text-ink-600 hover:text-ink-950"}`}>{t.name}</span>
                   </button>
                 ))}

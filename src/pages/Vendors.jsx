@@ -21,7 +21,7 @@ function VendorTabs({ active }) {
     <div className="sticky top-[68px] z-20 border-b border-ink-150/70 bg-canvas/85 backdrop-blur-xl">
       <div className="container-site no-scrollbar flex gap-1 overflow-x-auto py-2">
         {VENDOR_NAV.map(([to, label]) => (
-          <Link key={to} to={to} className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition ${to === active ? "bg-ink-950 text-white" : "text-ink-500 hover:bg-white hover:text-ink-950"}`}>
+          <Link key={to} to={to} className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition ${to === active ? "bg-iris-700 text-white" : "text-ink-500 hover:bg-white hover:text-ink-950"}`}>
             {label}
           </Link>
         ))}
@@ -117,22 +117,22 @@ export function Vendors() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-ink-950 py-24 text-white">
-        <Aurora intensity={0.5} />
+      <section className="relative overflow-hidden border-y border-ink-150/70 bg-gradient-to-br from-iris-50 via-canvas to-aqua-50 py-24">
+        <Aurora intensity={0.4} />
         <div className="container-site relative grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
-            <p className="eyebrow mb-4 text-iris-300">Our promise to buyers</p>
-            <h2 className="text-3xl font-semibold text-white sm:text-[2.6rem]">
-              What no plan will <span className="serif-accent text-iris-200">ever buy.</span>
+            <p className="eyebrow mb-4">Our promise to buyers</p>
+            <h2 className="text-3xl font-semibold sm:text-[2.6rem]">
+              What no plan will <span className="serif-accent text-gradient">ever buy.</span>
             </h2>
-            <p className="mt-5 text-lg leading-8 text-ink-300">The directory only works if buyers trust it. These rules apply to every vendor, on every plan.</p>
+            <p className="mt-5 text-lg leading-8 text-ink-500">The directory only works if buyers trust it. These rules apply to every vendor, on every plan.</p>
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
             {NOT_FOR_SALE.map((n, i) => (
-              <Reveal key={n.title} delay={i * 70} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
-                <Ban className="h-5 w-5 text-rose-400" aria-hidden="true" />
-                <p className="mt-4 font-semibold text-white">{n.title}</p>
-                <p className="mt-1.5 text-sm leading-6 text-ink-300">{n.text}</p>
+              <Reveal key={n.title} delay={i * 70} className="spotlight card p-6">
+                <Ban className="relative h-5 w-5 text-rose-500" aria-hidden="true" />
+                <p className="relative mt-4 font-semibold text-ink-950">{n.title}</p>
+                <p className="relative mt-1.5 text-sm leading-6 text-ink-500">{n.text}</p>
               </Reveal>
             ))}
           </div>
@@ -179,31 +179,31 @@ export function VendorPricing() {
             <Reveal
               key={p.id}
               delay={i * 90}
-              className={`relative flex flex-col overflow-hidden rounded-3xl p-8 ${p.highlight ? "bg-ink-950 text-white shadow-float lg:-my-4 lg:py-12" : "card"}`}
+              className={`relative flex flex-col overflow-hidden rounded-3xl p-8 ${p.highlight ? "border border-iris-200 bg-gradient-to-b from-iris-50 to-white shadow-float lg:-my-4 lg:py-12" : "card"}`}
             >
               {p.highlight && (
                 <>
                   <Aurora intensity={0.6} />
-                  <span className="chip absolute right-6 top-6 bg-white/15 text-white backdrop-blur">Most requested</span>
+                  <span className="chip absolute right-6 top-6 bg-iris-700 text-white">Most requested</span>
                 </>
               )}
               <div className="relative flex flex-1 flex-col">
-                <h2 className={`text-xl font-semibold ${p.highlight ? "text-white" : ""}`}>{p.name}</h2>
-                <p className={`mt-2 text-sm ${p.highlight ? "text-ink-300" : "text-ink-500"}`}>{p.summary}</p>
-                <p className={`mt-8 text-4xl font-semibold tracking-tight ${p.highlight ? "text-white" : "text-ink-950"}`}>{p.price}</p>
+                <h2 className={`text-xl font-semibold `}>{p.name}</h2>
+                <p className={`mt-2 text-sm text-ink-500`}>{p.summary}</p>
+                <p className={`mt-8 text-4xl font-semibold tracking-tight ${p.highlight ? "text-iris-700" : "text-ink-950"}`}>{p.price}</p>
                 <p className={`mt-1 text-xs ${p.highlight ? "text-ink-400" : "text-ink-400"}`}>{p.priceNote}</p>
-                <div className={`my-7 h-px ${p.highlight ? "bg-white/10" : "bg-ink-150"}`} />
+                <div className={`my-7 h-px ${p.highlight ? "bg-iris-100" : "bg-ink-150"}`} />
                 <ul className="flex-1 space-y-3 text-sm">
                   {PLAN_FEATURES.filter((f) => f.plans.includes(p.id)).map((f) => (
                     <li key={f.name} className="flex gap-3">
-                      <span className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${p.highlight ? "bg-white/15" : "bg-mint-50 ring-1 ring-mint-100"}`}>
+                      <span className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${p.highlight ? "bg-iris-600" : "bg-mint-50 ring-1 ring-mint-100"}`}>
                         <Check className={`h-2.5 w-2.5 ${p.highlight ? "text-white" : "text-mint-600"}`} strokeWidth={3.5} aria-hidden="true" />
                       </span>
-                      <span className={p.highlight ? "text-ink-200" : "text-ink-700"}>{f.name}</span>
+                      <span className="text-ink-700">{f.name}</span>
                     </li>
                   ))}
                 </ul>
-                <Link to={p.to} className={`mt-9 ${p.highlight ? "btn bg-white text-ink-950 hover:bg-ink-100" : "btn-secondary"}`}>
+                <Link to={p.to} className={`mt-9 ${p.highlight ? "btn-primary" : "btn-secondary"}`}>
                   {p.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -377,7 +377,7 @@ export function ClaimListing() {
             <ol className="mt-4 space-y-4">
               {["We email a link to your work address.", "An editor confirms your role.", "You get access to edit the profile."].map((t, i) => (
                 <li key={t} className="flex gap-3 text-sm text-ink-600">
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink-950 text-[11px] font-semibold text-white">{i + 1}</span>
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-iris-700 text-[11px] font-semibold text-white">{i + 1}</span>
                   {t}
                 </li>
               ))}

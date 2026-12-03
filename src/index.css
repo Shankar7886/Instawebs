@@ -64,12 +64,12 @@
     @apply relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-primary {
-    @apply btn bg-ink-950 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.15),0_8px_20px_-8px_rgba(11,12,23,.55)] hover:-translate-y-px hover:bg-ink-800 hover:shadow-[inset_0_1px_0_rgba(255,255,255,.15),0_14px_28px_-10px_rgba(11,12,23,.55)];
+    @apply btn bg-iris-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_8px_20px_-8px_rgba(15,118,110,.55)] hover:-translate-y-px hover:bg-iris-800 hover:shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_14px_28px_-10px_rgba(15,118,110,.55)];
   }
   .btn-glow {
     @apply btn text-white hover:-translate-y-px;
-    background: linear-gradient(135deg, #5a49e8 0%, #6c64f6 45%, #0caccb 100%);
-    box-shadow: 0 12px 30px -12px rgba(90, 73, 232, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #0f766e 0%, #2a8a7a 45%, #c3a072 100%);
+    box-shadow: 0 12px 30px -12px rgba(15,118,110, 0.75), inset 0 1px 0 rgba(255,255,255, 0.3);
   }
   .btn-glow:hover {
     filter: saturate(1.15) brightness(1.05);
@@ -97,7 +97,7 @@
   .gradient-border {
     border: 1px solid transparent;
     background: linear-gradient(#fff, #fff) padding-box,
-      linear-gradient(140deg, rgba(108, 100, 246, 0.55), rgba(229, 229, 236, 0.9) 40%, rgba(12, 172, 203, 0.5)) border-box;
+      linear-gradient(140deg, rgba(15,118,110, 0.55), rgba(232,228,220, 0.9) 40%, rgba(195,160,114, 0.5)) border-box;
   }
 
   /* Spotlight follows the pointer (vars set in Layout). */
@@ -107,7 +107,7 @@
   .spotlight::before {
     content: "";
     @apply pointer-events-none absolute inset-0 z-0 rounded-[inherit] opacity-0 transition-opacity duration-300;
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(108, 100, 246, 0.09), transparent 45%);
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(15,118,110, 0.09), transparent 45%);
   }
   .spotlight:hover::before {
     @apply opacity-100;
@@ -134,7 +134,7 @@
   }
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(110deg, #4a39cb 10%, #6c64f6 35%, #0caccb 60%, #4a39cb 90%);
+    background-image: linear-gradient(110deg, #0d625b 10%, #2a8a7a 35%, #c3a072 60%, #0d625b 90%);
     background-size: 200% 100%;
     animation: shimmer 8s linear infinite;
   }
@@ -187,7 +187,7 @@
   appearance: none;
   height: 8px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #5a49e8, #0caccb) 0 / var(--pct, 50%) 100% no-repeat, #e5e5ec;
+  background: linear-gradient(90deg, #0f766e, #c3a072) 0 / var(--pct, 50%) 100% no-repeat, #e8e4dc;
   cursor: pointer;
 }
 .range::-webkit-slider-thumb {
@@ -196,8 +196,8 @@
   width: 22px;
   border-radius: 9999px;
   background: #fff;
-  border: 1px solid #d8d9e2;
-  box-shadow: 0 2px 8px rgba(11, 12, 23, 0.18), 0 0 0 4px rgba(108, 100, 246, 0.12);
+  border: 1px solid #dbd6cc;
+  box-shadow: 0 2px 8px rgba(26,33,36, 0.18), 0 0 0 4px rgba(15,118,110, 0.12);
   transition: transform 0.15s;
 }
 .range::-webkit-slider-thumb:active {
@@ -208,12 +208,12 @@
   width: 22px;
   border-radius: 9999px;
   background: #fff;
-  border: 1px solid #d8d9e2;
-  box-shadow: 0 2px 8px rgba(11, 12, 23, 0.18);
+  border: 1px solid #dbd6cc;
+  box-shadow: 0 2px 8px rgba(26,33,36, 0.18);
 }
 .range:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 4px rgba(108, 100, 246, 0.2);
+  box-shadow: 0 0 0 4px rgba(15,118,110, 0.2);
 }
 
 /* Mobile: horizontal swipe rail. From `sm` up it becomes a normal grid (set cols per use). */
@@ -230,12 +230,12 @@
 
 /* Background textures */
 .bg-grid {
-  background-image: linear-gradient(to right, rgba(11, 12, 23, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 12, 23, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(26,33,36, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26,33,36, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 .bg-dots {
-  background-image: radial-gradient(rgba(11, 12, 23, 0.11) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(26,33,36, 0.11) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 .noise::after {

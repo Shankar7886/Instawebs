@@ -48,7 +48,7 @@ export function PricingCalculator({ product }) {
                 onClick={() => setPlanName(pl.name)}
                 className="relative rounded-full px-3.5 py-1.5 text-sm"
               >
-                {pl.name === plan.name && <motion.span layoutId="calc-plan" className="absolute inset-0 rounded-full bg-ink-950" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                {pl.name === plan.name && <motion.span layoutId="calc-plan" className="absolute inset-0 rounded-full bg-iris-700" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                 <span className={`relative ${pl.name === plan.name ? "text-white" : "text-ink-600 hover:text-ink-950"}`}>
                   {pl.name} · ${pl.price}
                 </span>
@@ -82,14 +82,14 @@ export function PricingCalculator({ product }) {
             </div>
           </div>
         </div>
-        <div className="rounded-2xl bg-ink-950 p-5 text-white sm:w-56">
+        <div className="rounded-2xl bg-gradient-to-br from-iris-50 to-aqua-50 p-5 text-ink-950 ring-1 ring-iris-100 sm:w-56">
           <p className="text-xs text-ink-400">Estimated per month</p>
           <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">
             <AnimatedNumber value={monthly} />
           </p>
-          <div className="my-3 h-px bg-white/10" />
+          <div className="my-3 h-px bg-iris-100" />
           <p className="text-xs text-ink-400">Per year</p>
-          <p className="mt-0.5 text-lg font-medium tabular-nums text-ink-100">
+          <p className="mt-0.5 text-lg font-medium tabular-nums text-ink-700">
             <AnimatedNumber value={monthly * 12} />
           </p>
         </div>
@@ -110,8 +110,8 @@ export function FeatureCoverage({ have, total, average }) {
         <svg viewBox="0 0 100 100" className="h-24 w-24 -rotate-90" aria-hidden="true">
           <defs>
             <linearGradient id="cov" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#5a49e8" />
-              <stop offset="1" stopColor="#0caccb" />
+              <stop offset="0" stopColor="#0f766e" />
+              <stop offset="1" stopColor="#c3a072" />
             </linearGradient>
           </defs>
           <circle cx="50" cy="50" r={R} fill="none" stroke="#eeeef3" strokeWidth="9" />
@@ -129,7 +129,7 @@ export function FeatureCoverage({ have, total, average }) {
             viewport={{ once: true }}
             transition={{ duration: 1.1, ease: [0.2, 0.7, 0.2, 1] }}
           />
-          <line x1="50" y1="3" x2="50" y2="17" stroke="#0b0c17" strokeWidth="2.5" strokeLinecap="round" transform={`rotate(${avgPct * 360} 50 50)`} />
+          <line x1="50" y1="3" x2="50" y2="17" stroke="#1a2124" strokeWidth="2.5" strokeLinecap="round" transform={`rotate(${avgPct * 360} 50 50)`} />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-xl font-semibold text-ink-950">{Math.round(pct * 100)}%</span>

@@ -65,7 +65,7 @@ export function HeroWindow({ index, compact = false }) {
 
   return (
     <div className={`relative ${compact ? "" : "mx-auto max-w-5xl"}`}>
-      <div className="absolute -inset-x-10 -bottom-10 top-10 rounded-[3rem] bg-gradient-to-r from-iris-300/50 via-[#f5c4ff]/40 to-aqua-300/50 blur-3xl" aria-hidden="true" />
+      <div className="absolute -inset-x-10 -bottom-10 top-10 rounded-[3rem] bg-gradient-to-r from-iris-300/50 via-[#f3e3c8]/40 to-aqua-300/50 blur-3xl" aria-hidden="true" />
       <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-white/85 text-left shadow-float ring-1 ring-ink-950/[0.04] backdrop-blur-xl">
         {/* window chrome */}
         <div className="flex items-center gap-3 border-b border-ink-100 px-4 py-3 sm:px-5">
@@ -83,7 +83,7 @@ export function HeroWindow({ index, compact = false }) {
               </motion.span>
             </AnimatePresence>
           </div>
-          <Link to={href} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink-950 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-ink-800">
+          <Link to={href} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-iris-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-iris-800">
             Open comparison <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </Link>
         </div>

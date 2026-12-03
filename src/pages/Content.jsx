@@ -11,7 +11,7 @@ import { INDUSTRIES } from "../data/industries";
 import { SITE, isPlaceholder } from "../data/site";
 import { formatDate } from "../lib/format";
 import NotFound from "./NotFound";
-import { ConnectionArt, TiltCard } from "../components/AboutArt";
+import { ArtCompass, ArtConnections, ArtGrowth, ArtSpark, ArtTarget, ConnectionArt, TiltCard } from "../components/AboutArt";
 
 function Blocks({ body }) {
   return body.map((b, i) => {
@@ -36,7 +36,7 @@ function Blocks({ body }) {
   });
 }
 
-const GUIDE_GRADIENTS = ["from-iris-200 via-[#f5c4ff] to-aqua-200", "from-aqua-200 via-iris-100 to-ember-100", "from-ember-100 via-[#ffd6e8] to-iris-200", "from-mint-100 via-aqua-100 to-iris-200"];
+const GUIDE_GRADIENTS = ["from-iris-200 via-[#f3e3c8] to-aqua-200", "from-aqua-200 via-iris-100 to-ember-100", "from-ember-100 via-[#f7e7d3] to-iris-200", "from-mint-100 via-aqua-100 to-iris-200"];
 
 export function Reviews() {
   const recent = PRODUCTS.filter((p) => p.isNew).slice(0, 6);
@@ -112,7 +112,7 @@ export function Guides() {
               type="button"
               onClick={() => setKind(k)}
               aria-pressed={kind === k}
-              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${kind === k ? "bg-ink-950 text-white shadow-card" : "border border-ink-150 bg-white text-ink-600 hover:border-ink-300"}`}
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${kind === k ? "bg-iris-700 text-white shadow-card" : "border border-ink-150 bg-white text-ink-600 hover:border-ink-300"}`}
             >
               {k}
             </button>
@@ -211,10 +211,10 @@ export function Guide() {
             ))}
           </div>
         </div>
-        <Link to={`/guides/${next.slug}`} className="group mt-6 flex items-center justify-between gap-4 rounded-3xl bg-ink-950 p-7 text-white shadow-float transition hover:-translate-y-0.5">
+        <Link to={`/guides/${next.slug}`} className="group mt-6 flex items-center justify-between gap-4 rounded-3xl border border-iris-100 bg-gradient-to-r from-iris-50 to-aqua-50 p-7 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
           <span>
-            <span className="block text-xs uppercase tracking-[0.18em] text-ink-400">Next guide</span>
-            <span className="mt-1 block text-lg font-semibold">{next.title}</span>
+            <span className="block text-xs uppercase tracking-[0.18em] text-iris-600">Next guide</span>
+            <span className="mt-1 block text-lg font-semibold text-ink-950">{next.title}</span>
           </span>
           <ArrowRight className="h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </Link>
@@ -224,18 +224,41 @@ export function Guide() {
 }
 
 const WHY_US = [
-  { icon: Briefcase, title: "Professional and dedicated approach" },
-  { icon: HeartHandshake, title: "Customer-focused services" },
-  { icon: ShieldCheck, title: "Transparency and reliability" },
-  { icon: TrendingUp, title: "Innovation and continuous growth" },
-  { icon: Handshake, title: "Long-term business relationships" },
+  { icon: Briefcase, title: "Professional and dedicated approach", text: "Every engagement gets our full attention, from the first conversation to long after delivery." },
+  { icon: HeartHandshake, title: "Customer-focused services", text: "We start with what you need, and shape the solution around it." },
+  { icon: ShieldCheck, title: "Transparency and reliability", text: "Clear communication, honest timelines, and promises we keep." },
+  { icon: TrendingUp, title: "Innovation and continuous growth", text: "We keep learning, improving and bringing fresh ideas to the table." },
+  { icon: Handshake, title: "Long-term business relationships", text: "We measure success by the partnerships that last, not single projects." },
 ];
+
+const BELIEFS = [
+  { art: ArtConnections, word: "Connections", title: "Building meaningful connections", tint: "from-iris-50 to-white" },
+  { art: ArtGrowth, word: "Opportunities", title: "Creating new opportunities", tint: "from-aqua-50 to-white" },
+  { art: ArtSpark, word: "Experiences", title: "Delivering experiences that make a difference", tint: "from-iris-50 via-aqua-50/60 to-white" },
+];
+
+function ValuesMarquee() {
+  const words = ["Meaningful connections", "New opportunities", "Experiences that matter", "Trust", "Innovation", "Strong partnerships"];
+  const row = [...words, ...words];
+  return (
+    <div className="mask-fade-x overflow-hidden border-y border-ink-150/70 bg-white py-6" aria-hidden="true">
+      <div className="flex w-max animate-marquee items-center gap-10">
+        {row.map((w, i) => (
+          <span key={i} className="flex items-center gap-10 whitespace-nowrap">
+            <span className={`text-3xl tracking-tight sm:text-4xl ${i % 2 ? "font-semibold text-ink-950" : "serif-accent text-gradient"}`}>{w}</span>
+            <Sparkles className="h-5 w-5 text-aqua-500" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function About() {
   return (
     <>
       {/* Hero */}
-      <section className="noise relative -mt-[68px] overflow-hidden border-b border-ink-150/70 pt-[68px]">
+      <section className="noise relative -mt-[68px] overflow-hidden pt-[68px]">
         <Aurora intensity={0.9} />
         <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />
         <div className="container-site relative grid grid-cols-1 items-center gap-6 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-16">
@@ -255,9 +278,9 @@ export function About() {
               <Link to="/contact" className="btn-primary">
                 Get in touch <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link to="/software" className="btn-secondary">
-                Explore software
-              </Link>
+              <a href="#vision" className="btn-secondary">
+                Our vision
+              </a>
             </div>
           </div>
           <div className="min-w-0">
@@ -266,135 +289,177 @@ export function About() {
         </div>
       </section>
 
-      {/* Vision & mission */}
-      <section className="container-site grid gap-5 py-16 sm:py-24 md:grid-cols-2">
-        <Reveal>
-          <TiltCard className="group relative h-full overflow-hidden rounded-[2rem] bg-ink-950 p-8 text-white shadow-float sm:p-10">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 animate-aurora rounded-full bg-iris-500/50 blur-3xl" aria-hidden="true" />
-            <div className="pointer-events-none absolute -bottom-28 left-10 h-64 w-64 animate-aurora rounded-full bg-aqua-500/30 blur-3xl [animation-delay:-6s]" aria-hidden="true" />
-            <div className="bg-grid pointer-events-none absolute inset-0 opacity-[0.07] invert" aria-hidden="true" />
-            <LogoMark light className="absolute bottom-8 right-8 h-24 w-24 opacity-[0.08] transition-transform duration-[1.2s] group-hover:rotate-90" />
-            <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-              <Eye className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <p className="relative mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-iris-200">Our vision</p>
-            <p className="relative mt-4 max-w-md text-2xl font-medium leading-snug tracking-tight sm:text-[1.8rem]">
-              To build a trusted and innovative company focused on <span className="serif-accent text-aqua-300">growth, customer satisfaction,</span> and long-term relationships.
-            </p>
-          </TiltCard>
-        </Reveal>
-        <Reveal delay={90}>
-          <TiltCard className="group relative h-full overflow-hidden rounded-[2rem] border border-white bg-gradient-to-br from-iris-100 via-[#f7e8ff] to-aqua-100 p-8 shadow-card sm:p-10">
-            <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-            <svg viewBox="0 0 200 200" className="pointer-events-none absolute -bottom-10 -right-10 h-56 w-56 text-iris-300/60 transition-transform duration-[1.2s] group-hover:scale-110" aria-hidden="true">
-              {[90, 66, 42, 18].map((r) => (
-                <circle key={r} cx="100" cy="100" r={r} fill="none" stroke="currentColor" strokeWidth="1.5" />
-              ))}
-              <circle cx="100" cy="100" r="6" fill="currentColor" />
-            </svg>
-            <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-iris-600 shadow-soft">
-              <Target className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <p className="relative mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-iris-600">Our mission</p>
-            <p className="relative mt-4 max-w-md text-2xl font-medium leading-snug tracking-tight text-ink-950 sm:text-[1.8rem]">
-              To create value through <span className="serif-accent text-gradient">quality services, smart solutions,</span> and strong partnerships.
-            </p>
-          </TiltCard>
-        </Reveal>
+      <ValuesMarquee />
+
+      {/* What we believe */}
+      <section className="container-site py-20 sm:py-28">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <p className="eyebrow justify-center">What we believe</p>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
+            Three ideas behind <span className="serif-accent text-gradient">everything we do.</span>
+          </h2>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {BELIEFS.map((b, i) => (
+            <Reveal key={b.word} delay={i * 110}>
+              <TiltCard className={`spotlight group relative h-full overflow-hidden rounded-[2rem] border border-white bg-gradient-to-b ${b.tint} p-7 shadow-card ring-1 ring-ink-150/60 transition-shadow duration-500 hover:shadow-lift`}>
+                <div className="relative mx-auto h-44 w-full max-w-[13rem] transition-transform duration-700 group-hover:scale-105">
+                  <b.art />
+                </div>
+                <p className="relative mt-6 font-serif text-sm italic text-aqua-600">0{i + 1} — {b.word}</p>
+                <p className="relative mt-2 text-xl font-semibold leading-snug tracking-tight text-ink-950">{b.title}</p>
+              </TiltCard>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
-      {/* Why choose us */}
-      <section className="relative overflow-hidden bg-ink-950 py-20 text-white sm:py-28">
-        <div className="pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] animate-aurora rounded-full bg-iris-600/30 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-[28rem] w-[28rem] animate-aurora rounded-full bg-aqua-500/20 blur-3xl [animation-delay:-8s]" aria-hidden="true" />
-        <div className="bg-grid pointer-events-none absolute inset-0 opacity-[0.06] invert" aria-hidden="true" />
-        <div className="container-site relative grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-iris-300">Why choose us</p>
-            <h2 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
-              Built on trust,
-              <br />
-              <span className="serif-accent bg-gradient-to-r from-iris-300 to-aqua-300 bg-clip-text text-transparent">made for the long run.</span>
-            </h2>
-            <p className="mt-5 max-w-sm leading-7 text-ink-300">Five promises that shape how we work with every customer and partner.</p>
-          </div>
-          <ol className="border-t border-white/10">
-            {WHY_US.map((w, i) => (
-              <Reveal as="li" key={w.title} delay={i * 80}>
-                <div className="group relative flex items-center gap-5 overflow-hidden border-b border-white/10 py-6 sm:gap-8 sm:py-8">
-                  <span className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-iris-500/20 via-iris-500/5 to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100" aria-hidden="true" />
-                  <span className="relative w-10 shrink-0 font-serif text-3xl italic text-ink-500 transition-colors group-hover:text-iris-300 sm:w-14 sm:text-4xl">0{i + 1}</span>
-                  <span className="relative flex-1 text-xl font-medium tracking-tight transition-transform duration-500 group-hover:translate-x-2 sm:text-2xl">{w.title}</span>
-                  <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/5 text-ink-300 ring-1 ring-white/10 transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-gradient-to-br group-hover:from-iris-500 group-hover:to-aqua-500 group-hover:text-white">
-                    <w.icon className="h-5 w-5" aria-hidden="true" />
+      {/* Vision & mission */}
+      <section id="vision" className="relative scroll-mt-24 overflow-hidden border-y border-ink-150/70 bg-gradient-to-b from-white to-canvas py-20 sm:py-28">
+        <div className="bg-dots mask-radial pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+        <div className="container-site relative grid gap-6 lg:grid-cols-2">
+          {[
+            {
+              id: "vision",
+              label: "Our vision",
+              icon: Eye,
+              art: ArtCompass,
+              body: (
+                <>
+                  To build a trusted and innovative company focused on <span className="serif-accent text-gradient">growth, customer satisfaction,</span> and long-term relationships.
+                </>
+              ),
+              bg: "from-aqua-50 via-white to-white",
+            },
+            {
+              id: "mission",
+              label: "Our mission",
+              icon: Target,
+              art: ArtTarget,
+              body: (
+                <>
+                  To create value through <span className="serif-accent text-gradient">quality services, smart solutions,</span> and strong partnerships.
+                </>
+              ),
+              bg: "from-iris-50 via-white to-white",
+            },
+          ].map((c, i) => (
+            <Reveal key={c.id} delay={i * 100}>
+              <TiltCard className={`group relative h-full overflow-hidden rounded-[2rem] border border-white bg-gradient-to-br ${c.bg} p-8 shadow-float ring-1 ring-ink-150/60 sm:p-10`}>
+                <span className="pointer-events-none absolute right-8 top-2 font-serif text-[9rem] leading-none text-iris-100" aria-hidden="true">“</span>
+                <div className="relative flex items-center gap-3">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-iris-600 shadow-soft ring-1 ring-ink-150/70">
+                    <c.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-iris-700">{c.label}</p>
+                </div>
+                <div className="relative mt-8 grid items-center gap-6 sm:grid-cols-[1fr_9rem]">
+                  <p className="text-2xl font-medium leading-snug tracking-tight text-ink-950 sm:text-[1.75rem]">{c.body}</p>
+                  <div className="mx-auto h-36 w-36 transition-transform duration-700 group-hover:scale-110">
+                    <c.art />
+                  </div>
+                </div>
+              </TiltCard>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Why choose us: bento */}
+      <section className="container-site py-20 sm:py-28">
+        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Why choose us</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
+              Built on trust, <span className="serif-accent text-gradient">made for the long run.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink-500">Five promises that shape how we work with every customer and partner.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {WHY_US.map((w, i) => {
+            const big = i < 2;
+            return (
+              <Reveal key={w.title} delay={i * 80} className={big ? "lg:col-span-3" : "lg:col-span-2"}>
+                <div className={`spotlight card card-hover group relative h-full overflow-hidden p-7 ${big ? "sm:p-9" : ""}`}>
+                  <div className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100 ${i % 2 ? "bg-aqua-100" : "bg-iris-100"}`} aria-hidden="true" />
+                  <div className="relative flex items-start justify-between">
+                    <span className={`inline-flex items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lift transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${big ? "h-14 w-14" : "h-12 w-12"} ${i % 2 ? "from-aqua-400 to-aqua-600" : "from-iris-500 to-iris-700"}`}>
+                      <w.icon className={big ? "h-6 w-6" : "h-5 w-5"} aria-hidden="true" />
+                    </span>
+                    <span className="font-serif text-4xl italic text-ink-150 transition-colors duration-500 group-hover:text-aqua-300">0{i + 1}</span>
+                  </div>
+                  <p className={`relative mt-8 font-semibold leading-snug tracking-tight text-ink-950 ${big ? "text-2xl" : "text-lg"}`}>{w.title}</p>
+                  <p className="relative mt-2 text-sm leading-6 text-ink-500">{w.text}</p>
                 </div>
               </Reveal>
-            ))}
-          </ol>
+            );
+          })}
+          <Reveal delay={400} className="sm:col-span-2 lg:col-span-6">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-iris-200 bg-iris-50/60 px-7 py-5 sm:flex-row sm:items-center">
+              <p className="text-ink-700">
+                <span className="font-semibold text-ink-950">Want to work with us?</span> We'd love to hear about your goals.
+              </p>
+              <Link to="/contact" className="link inline-flex items-center gap-1">
+                Start a conversation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* What we're building */}
-      <section className="container-site py-20 sm:py-24">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="eyebrow justify-center">What we're building</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
-            An honest place to shortlist <span className="serif-accent text-gradient">business software.</span>
-          </h2>
-          <p className="mt-5 text-lg leading-8 text-ink-500">{SITE.name} helps businesses of every size find the software they need, compare it fairly and decide with confidence.</p>
-        </div>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] border border-ink-150 bg-ink-150 shadow-card md:grid-cols-5">
-          {[
-            [STATS.products, "Products profiled"],
-            [STATS.vendors, "Vendors"],
-            [STATS.categories, "Categories"],
-            [INDUSTRIES.length, "Industries"],
-            [0, "Paid rankings"],
-          ].map(([n, l], i) => (
-            <div key={l} className={`spotlight bg-white px-6 py-8 ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}>
-              <dd className="relative text-5xl font-semibold tracking-tight text-ink-950">
-                <Counter to={n} />
-              </dd>
-              <dt className="relative mt-2 text-sm text-ink-500">{l}</dt>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {[
-            ["Independent", "Our editors decide what appears and in what order. Payment never changes a position, rating or review."],
-            ["Honest", "We show “no reviews yet” and “not verified” wherever that's the truth."],
-            ["Useful", "Every page should help you decide faster, with less noise and fewer sales calls."],
-          ].map(([t, d], i) => (
-            <Reveal key={t} delay={i * 80} className="spotlight card card-hover p-7">
-              <p className="relative font-serif text-4xl italic text-iris-600">{t}</p>
-              <p className="relative mt-3 text-sm leading-6 text-ink-500">{d}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        <div id="launch-status" className="mt-6 scroll-mt-28">
-          <Notice tone="warn">
-            <strong>Launch status:</strong> this site is a pre-launch preview. Product facts come from each vendor's public information and haven't been verified with vendors yet. No reviews have been collected, forms stay in your browser, and nothing can be bought.
-          </Notice>
+      <section className="relative overflow-hidden border-t border-ink-150/70 bg-white py-20 sm:py-24">
+        <div className="container-site">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="eyebrow justify-center">What we're building</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
+              An honest place to shortlist <span className="serif-accent text-gradient">business software.</span>
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-ink-500">{SITE.name} helps businesses of every size find the software they need, compare it fairly and decide with confidence.</p>
+          </div>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] border border-ink-150 bg-ink-150 shadow-card md:grid-cols-5">
+            {[
+              [STATS.products, "Products profiled"],
+              [STATS.vendors, "Vendors"],
+              [STATS.categories, "Categories"],
+              [INDUSTRIES.length, "Industries"],
+              [0, "Paid rankings"],
+            ].map(([n, l], i) => (
+              <div key={l} className={`spotlight bg-white px-6 py-8 ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}>
+                <dd className="relative text-5xl font-semibold tracking-tight text-ink-950">
+                  <Counter to={n} />
+                </dd>
+                <dt className="relative mt-2 text-sm text-ink-500">{l}</dt>
+              </div>
+            ))}
+          </dl>
+          <div id="launch-status" className="mt-6 scroll-mt-28">
+            <Notice tone="warn">
+              <strong>Launch status:</strong> this site is a pre-launch preview. Product facts come from each vendor's public information and haven't been verified with vendors yet. No reviews have been collected, forms stay in your browser, and nothing can be bought.
+            </Notice>
+          </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="container-site pb-24">
-        <div className="noise relative overflow-hidden rounded-[2.5rem] bg-ink-950 px-8 py-14 text-center text-white shadow-float sm:px-16 sm:py-20">
-          <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 -translate-y-1/2 animate-aurora rounded-full bg-gradient-to-r from-iris-500/50 to-aqua-500/40 blur-3xl" aria-hidden="true" />
-          <LogoMark light className="relative mx-auto h-12 w-12 animate-float" />
-          <h2 className="relative mx-auto mt-7 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            Let's build something <span className="serif-accent bg-gradient-to-r from-iris-300 to-aqua-300 bg-clip-text text-transparent">meaningful together.</span>
+      <section className="container-site py-20">
+        <div className="noise relative overflow-hidden rounded-[2.5rem] border border-white bg-gradient-to-br from-iris-100 via-[#f7f1e6] to-aqua-100 px-8 py-16 text-center shadow-float sm:px-16 sm:py-20">
+          <div className="bg-grid mask-radial pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+          <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 animate-aurora rounded-full bg-iris-200/60 blur-3xl" aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 animate-aurora rounded-full bg-aqua-300/50 blur-3xl [animation-delay:-7s]" aria-hidden="true" />
+          <span className="relative mx-auto flex h-16 w-16 animate-float items-center justify-center rounded-2xl bg-white shadow-lift">
+            <LogoMark className="h-9 w-9" />
+          </span>
+          <h2 className="relative mx-auto mt-8 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
+            Let's build something <span className="serif-accent text-gradient">meaningful together.</span>
           </h2>
-          <p className="relative mx-auto mt-5 max-w-md text-ink-300">Partnerships, listings, or just a hello. We'd love to hear from you.</p>
+          <p className="relative mx-auto mt-5 max-w-md text-ink-600">Partnerships, listings, or just a hello. We'd love to hear from you.</p>
           <div className="relative mt-9 flex flex-wrap justify-center gap-3">
-            <Link to="/contact" className="btn bg-white text-ink-950 hover:bg-ink-100">
+            <Link to="/contact" className="btn-primary">
               Contact us <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link to="/vendors" className="btn border border-white/20 text-white hover:bg-white/10">
+            <Link to="/vendors" className="btn-secondary">
               For vendors
             </Link>
           </div>

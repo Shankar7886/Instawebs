@@ -41,7 +41,7 @@ export function CompareButton({ slug, compact = false }) {
         type="button"
         onClick={() => toggleCompare(slug)}
         aria-pressed={on}
-        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${on ? "bg-ink-950 text-white" : "border border-ink-150 text-ink-600 hover:border-ink-300 hover:text-ink-950"}`}
+        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${on ? "bg-iris-700 text-white" : "border border-ink-150 text-ink-600 hover:border-ink-300 hover:text-ink-950"}`}
       >
         <IconCmp className="h-3.5 w-3.5" aria-hidden="true" />
         {on ? "Added" : "Compare"}
@@ -49,7 +49,7 @@ export function CompareButton({ slug, compact = false }) {
     );
   }
   return (
-    <button type="button" onClick={() => toggleCompare(slug)} aria-pressed={on} className={on ? "btn bg-ink-950 text-white" : "btn-secondary"}>
+    <button type="button" onClick={() => toggleCompare(slug)} aria-pressed={on} className={on ? "btn bg-iris-700 text-white" : "btn-secondary"}>
       <IconCmp className="h-4 w-4" aria-hidden="true" />
       {on ? "In comparison" : "Compare"}
     </button>

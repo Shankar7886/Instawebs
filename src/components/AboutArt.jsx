@@ -35,26 +35,26 @@ export function ConnectionArt() {
     >
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="absolute inset-0">
         {/* glow */}
-        <div className="absolute inset-[18%] rounded-full bg-gradient-to-br from-iris-400/50 via-[#f0b8ff]/40 to-aqua-400/50 blur-3xl" />
+        <div className="absolute inset-[18%] rounded-full bg-gradient-to-br from-iris-400/50 via-[#efdcbf]/40 to-aqua-400/50 blur-3xl" />
 
         <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full overflow-visible">
           <defs>
             <linearGradient id="about-line" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#6d5dfc" />
-              <stop offset="1" stopColor="#0caccb" />
+              <stop offset="0" stopColor="#0f766e" />
+              <stop offset="1" stopColor="#c3a072" />
             </linearGradient>
             <linearGradient id="about-mark" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#0b0c17" />
-              <stop offset="0.6" stopColor="#383a4d" />
-              <stop offset="1" stopColor="#8d90a3" />
+              <stop offset="0" stopColor="#1a2124" />
+              <stop offset="0.6" stopColor="#3c3a35" />
+              <stop offset="1" stopColor="#918b80" />
             </linearGradient>
           </defs>
 
           {/* rotating orbit rings */}
           <g className="origin-center animate-spin-slow" style={{ transformBox: "fill-box" }}>
-            <circle cx="300" cy="300" r="232" fill="none" stroke="#c9cbe0" strokeDasharray="2 10" />
+            <circle cx="300" cy="300" r="232" fill="none" stroke="#cfc9bd" strokeDasharray="2 10" />
           </g>
-          <circle cx="300" cy="300" r="150" fill="none" stroke="#dcdeeb" />
+          <circle cx="300" cy="300" r="150" fill="none" stroke="#dbd6cc" />
 
           {/* connections */}
           {NODES.map((n, i) => {
@@ -80,11 +80,11 @@ export function ConnectionArt() {
 
           {/* the mark, drawn then filled */}
           <g transform="translate(230 230) scale(1.4)">
-            <rect x="-14" y="-14" width="128" height="128" rx="30" fill="white" stroke="#e6e7f0" />
+            <rect x="-14" y="-14" width="128" height="128" rx="30" fill="white" stroke="#e8e4dc" />
             <motion.path
               d={FRAME_D}
               fill="url(#about-mark)"
-              stroke="#0b0c17"
+              stroke="#1a2124"
               strokeWidth="1"
               initial={{ pathLength: 0, fillOpacity: 0 }}
               animate={{ pathLength: 1, fillOpacity: 1 }}
@@ -163,5 +163,96 @@ export function TiltCard({ children, className = "" }) {
         {children}
       </motion.div>
     </div>
+  );
+}
+
+/* ---------- Small animated illustrations for the About page ---------- */
+
+const TEAL = "#0f766e";
+const SAND = "#c3a072";
+
+export function ArtConnections() {
+  const pts = [[40, 50], [160, 36], [100, 100], [30, 150], [170, 150]];
+  const links = [[0, 2], [1, 2], [2, 3], [2, 4], [0, 1], [3, 4]];
+  return (
+    <svg viewBox="0 0 200 190" className="h-full w-full" aria-hidden="true">
+      {links.map(([a, b], i) => (
+        <motion.line key={i} x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} stroke={i < 4 ? TEAL : SAND} strokeWidth="1.5" strokeOpacity=".5"
+          initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.12 }} />
+      ))}
+      {pts.map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r={i === 2 ? 16 : 10} fill="white" stroke={i === 2 ? TEAL : SAND} strokeWidth="2" />
+          <circle cx={x} cy={y} r={i === 2 ? 6 : 4} fill={i === 2 ? TEAL : SAND}>
+            <animate attributeName="r" values={i === 2 ? "5;7;5" : "3;5;3"} dur={`${2 + i * 0.4}s`} repeatCount="indefinite" />
+          </circle>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function ArtGrowth() {
+  const bars = [44, 70, 96, 128];
+  return (
+    <svg viewBox="0 0 200 190" className="h-full w-full" aria-hidden="true">
+      {bars.map((h, i) => (
+        <motion.rect key={i} x={28 + i * 40} width="26" rx="8" fill={i === 3 ? TEAL : SAND} fillOpacity={i === 3 ? 1 : 0.35 + i * 0.15}
+          initial={{ y: 170, height: 0 }} whileInView={{ y: 170 - h, height: h }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] }} />
+      ))}
+      <motion.path d="M30 120 C 80 110, 110 70, 175 30" fill="none" stroke={TEAL} strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1 0"
+        initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.6 }} />
+      <motion.circle cx="175" cy="30" r="6" fill={TEAL} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.7, type: "spring" }} />
+    </svg>
+  );
+}
+
+export function ArtSpark() {
+  return (
+    <svg viewBox="0 0 200 190" className="h-full w-full" aria-hidden="true">
+      <g style={{ transformOrigin: "100px 95px" }} className="animate-spin-slow">
+        {Array.from({ length: 12 }, (_, i) => (
+          <line key={i} x1="100" y1="22" x2="100" y2={i % 2 ? 38 : 46} stroke={i % 3 ? SAND : TEAL} strokeWidth="2" strokeLinecap="round" transform={`rotate(${i * 30} 100 95)`} />
+        ))}
+      </g>
+      <circle cx="100" cy="95" r="44" fill="none" stroke={SAND} strokeOpacity=".5" strokeDasharray="3 6" />
+      <motion.path d="M100 62 L109 86 L134 95 L109 104 L100 128 L91 104 L66 95 L91 86 Z" fill={TEAL}
+        initial={{ scale: 0, rotate: -45 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.2 }}
+        style={{ transformOrigin: "100px 95px" }} />
+    </svg>
+  );
+}
+
+export function ArtCompass() {
+  return (
+    <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden="true">
+      {[88, 66, 44].map((r, i) => (
+        <circle key={r} cx="100" cy="100" r={r} fill="none" stroke={i ? SAND : TEAL} strokeOpacity={i ? 0.5 : 0.35} strokeDasharray={i === 1 ? "2 6" : undefined} />
+      ))}
+      {["N", "E", "S", "W"].map((d, i) => (
+        <text key={d} x={100 + Math.sin((i * Math.PI) / 2) * 76} y={104 - Math.cos((i * Math.PI) / 2) * 76} textAnchor="middle" fontSize="11" fontWeight="600" fill={TEAL} opacity=".7">{d}</text>
+      ))}
+      <motion.g style={{ transformOrigin: "100px 100px" }} animate={{ rotate: [-25, 18, -8, 12, 0] }} transition={{ duration: 6, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}>
+        <path d="M100 40 L110 100 L100 92 L90 100 Z" fill={TEAL} />
+        <path d="M100 160 L110 100 L100 108 L90 100 Z" fill={SAND} />
+      </motion.g>
+      <circle cx="100" cy="100" r="5" fill="white" stroke={TEAL} strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function ArtTarget() {
+  return (
+    <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden="true">
+      {[84, 62, 40, 18].map((r, i) => (
+        <motion.circle key={r} cx="100" cy="100" r={r} fill={i % 2 ? "white" : "#eff7f5"} stroke={TEAL} strokeOpacity=".35"
+          initial={{ scale: 0.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.12, type: "spring" }} style={{ transformOrigin: "100px 100px" }} />
+      ))}
+      <motion.g initial={{ x: 70, y: -70, opacity: 0 }} whileInView={{ x: 0, y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.7, duration: 0.6, ease: [0.2, 0.9, 0.3, 1.2] }}>
+        <line x1="100" y1="100" x2="168" y2="32" stroke={SAND} strokeWidth="3" strokeLinecap="round" />
+        <path d="M168 32 L176 22 M168 32 L178 30" stroke={SAND} strokeWidth="3" strokeLinecap="round" />
+        <circle cx="100" cy="100" r="6" fill={TEAL} />
+      </motion.g>
+    </svg>
   );
 }

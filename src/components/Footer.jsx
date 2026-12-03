@@ -125,7 +125,7 @@ export default function Footer() {
       <div className="container-site relative select-none" aria-hidden="true">
         <p
           className="-mb-[0.18em] text-center text-[19vw] font-semibold leading-none tracking-[-0.06em] text-transparent lg:text-[15rem]"
-          style={{ WebkitTextStroke: "1px rgba(11,12,23,.08)", backgroundImage: "linear-gradient(180deg, rgba(108,100,246,.10), transparent 80%)", WebkitBackgroundClip: "text", backgroundClip: "text" }}
+          style={{ WebkitTextStroke: "1px rgba(26,33,36,.08)", backgroundImage: "linear-gradient(180deg, rgba(15,118,110,.10), transparent 80%)", WebkitBackgroundClip: "text", backgroundClip: "text" }}
         >
           TRIPCORE
         </p>

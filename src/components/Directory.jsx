@@ -284,7 +284,7 @@ export default function Directory({ preset = "all", lockedCategory, lockedIndust
                   ["grid", LayoutGrid],
                   ["list", List],
                 ].map(([v, I]) => (
-                  <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} aria-label={`${v} view`} className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition ${view === v ? "bg-ink-950 text-white" : "text-ink-400 hover:text-ink-900"}`}>
+                  <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} aria-label={`${v} view`} className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition ${view === v ? "bg-iris-700 text-white" : "text-ink-400 hover:text-ink-900"}`}>
                     <I className="h-4 w-4" aria-hidden="true" />
                   </button>
                 ))}
@@ -363,7 +363,7 @@ export default function Directory({ preset = "all", lockedCategory, lockedIndust
                   type="button"
                   onClick={() => goPage(n)}
                   aria-current={n === current ? "page" : undefined}
-                  className={`h-10 min-w-10 rounded-full px-3 text-sm font-medium transition ${n === current ? "bg-ink-950 text-white shadow-card" : "text-ink-600 hover:bg-white hover:shadow-soft"}`}
+                  className={`h-10 min-w-10 rounded-full px-3 text-sm font-medium transition ${n === current ? "bg-iris-700 text-white shadow-card" : "text-ink-600 hover:bg-white hover:shadow-soft"}`}
                 >
                   {n}
                 </button>

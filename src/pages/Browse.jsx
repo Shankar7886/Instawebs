@@ -58,7 +58,7 @@ export function Software({ preset = "all" }) {
         actions={
           <div className="inline-flex rounded-full border border-ink-150 bg-white/80 p-1 shadow-soft backdrop-blur">
             {tabs.map(([id, to, label, I]) => (
-              <Link key={id} to={to} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm transition ${id === preset ? "bg-ink-950 text-white shadow-card" : "text-ink-600 hover:text-ink-950"}`}>
+              <Link key={id} to={to} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm transition ${id === preset ? "bg-iris-700 text-white shadow-card" : "text-ink-600 hover:text-ink-950"}`}>
                 <I className="h-3.5 w-3.5" aria-hidden="true" />
                 {label}
               </Link>
@@ -195,7 +195,7 @@ export function Industries() {
             <Reveal key={ind.slug} delay={(i % 3) * 70}>
               <Link to={`/industries/${ind.slug}`} className="spotlight card card-hover group flex h-full flex-col overflow-hidden p-6">
                 <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-iris-200 to-aqua-200 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-70" />
-                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-950 text-white transition-transform duration-300 group-hover:rotate-[-6deg]">
+                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-iris-700 text-white transition-transform duration-300 group-hover:rotate-[-6deg]">
                   <Icon name={ind.icon} className="h-5 w-5" />
                 </span>
                 <h2 className="relative mt-6 text-xl font-semibold">{ind.name}</h2>

@@ -183,7 +183,7 @@ export default function Product() {
             <a
               key={id}
               href={`#${id}`}
-              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition ${active === id ? "bg-ink-950 text-white" : "text-ink-500 hover:bg-white hover:text-ink-950"}`}
+              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition ${active === id ? "bg-iris-700 text-white" : "text-ink-500 hover:bg-white hover:text-ink-950"}`}
             >
               {label}
             </a>
@@ -239,10 +239,10 @@ export default function Product() {
                   const [amount, ...unit] = plan.price.split("/");
                   const featured = i === 1 && p.plans.length > 2;
                   return (
-                    <Reveal key={plan.name} delay={i * 60} className={`relative rounded-2xl p-5 ${featured ? "bg-ink-950 text-white shadow-float" : "card"}`}>
-                      {featured && <span className="chip absolute right-4 top-4 bg-white/15 text-white">Entry paid</span>}
-                      <p className={`text-sm font-medium ${featured ? "text-ink-300" : "text-ink-500"}`}>{plan.name}</p>
-                      <p className={`mt-3 text-2xl font-semibold tracking-tight ${featured ? "text-white" : "text-ink-950"}`}>{amount}</p>
+                    <Reveal key={plan.name} delay={i * 60} className={`relative rounded-2xl p-5 ${featured ? "border border-iris-200 bg-gradient-to-b from-iris-50 to-white shadow-lift" : "card"}`}>
+                      {featured && <span className="chip absolute right-4 top-4 bg-iris-700 text-white">Entry paid</span>}
+                      <p className={`text-sm font-medium ${featured ? "text-iris-700" : "text-ink-500"}`}>{plan.name}</p>
+                      <p className={`mt-3 text-2xl font-semibold tracking-tight text-ink-950`}>{amount}</p>
                       <p className={`text-xs ${featured ? "text-ink-400" : "text-ink-400"}`}>{unit.length ? `/${unit.join("/")}` : " "}</p>
                     </Reveal>
                   );
@@ -429,11 +429,11 @@ export default function Product() {
                 )}
               </dl>
             </div>
-            <div className="relative overflow-hidden rounded-2xl bg-ink-950 p-6 text-white">
-              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-iris-500 opacity-40 blur-3xl" aria-hidden="true" />
-              <p className="relative font-semibold text-white">Work at {p.vendor}?</p>
-              <p className="relative mt-1.5 text-sm text-ink-300">Claim this listing for free to correct facts and reply to reviews.</p>
-              <Link to={`/vendors/claim-listing?product=${p.slug}`} className="btn relative mt-5 w-full bg-white text-ink-950 hover:bg-ink-100">
+            <div className="relative overflow-hidden rounded-2xl border border-aqua-100 bg-gradient-to-br from-aqua-50 via-white to-iris-50 p-6">
+              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-aqua-300 opacity-40 blur-3xl" aria-hidden="true" />
+              <p className="relative font-semibold text-ink-950">Work at {p.vendor}?</p>
+              <p className="relative mt-1.5 text-sm text-ink-500">Claim this listing for free to correct facts and reply to reviews.</p>
+              <Link to={`/vendors/claim-listing?product=${p.slug}`} className="btn-primary relative mt-5 w-full">
                 Claim this listing
               </Link>
             </div>
