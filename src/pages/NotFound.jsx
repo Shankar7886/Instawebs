@@ -4,7 +4,7 @@ import { Aurora, LogoMark } from "../components/ui";
 
 export default function NotFound() {
   return (
-    <section className="noise relative overflow-hidden">
+    <section className="noise relative -mt-[68px] overflow-hidden pt-[68px]">
       <Aurora intensity={0.7} />
       <div className="bg-grid mask-radial pointer-events-none absolute inset-0" />
       <div className="container-site relative flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">

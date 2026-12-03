@@ -201,7 +201,7 @@ export function Breadcrumbs({ items }) {
 
 export function PageHero({ eyebrow, title, accent, children, crumbs, actions, aside, compact = false }) {
   return (
-    <section className="noise relative overflow-hidden border-b border-ink-150/70">
+    <section className="noise relative -mt-[68px] overflow-hidden border-b border-ink-150/70 pt-[68px]">
       <Aurora intensity={0.7} />
       <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />
       <div className={`container-site relative ${compact ? "py-12 sm:py-14" : "py-14 sm:py-20"}`}>

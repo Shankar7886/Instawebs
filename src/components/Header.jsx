@@ -130,23 +130,23 @@ export default function Header() {
   }, [mobileOpen]);
 
   const navClass = ({ isActive }) =>
-    `relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors ${isActive ? "bg-ink-100 text-ink-950" : "text-ink-600 hover:text-ink-950"}`;
+    `relative whitespace-nowrap rounded-full px-3 py-2 text-sm xl:px-3.5 transition-colors ${isActive ? "bg-ink-100 text-ink-950" : "text-ink-600 hover:text-ink-950"}`;
 
   return (
     <>
       <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled ? "border-b border-ink-150 bg-canvas/80 backdrop-blur-xl" : "border-b border-transparent bg-transparent"}`}>
         <div ref={menuRef} className="relative">
-          <div className="container-site flex h-[68px] items-center gap-6">
+          <div className="container-site relative flex h-[68px] items-center gap-4">
             <Link to="/" aria-label="TripCore Technologies home" className="shrink-0">
               <Logo />
             </Link>
 
-            <nav className="hidden items-center gap-0.5 rounded-full border border-ink-150 bg-white p-1 backdrop-blur lg:flex" aria-label="Main">
+            <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-ink-150 bg-white p-1 backdrop-blur lg:flex" aria-label="Main">
               <button
                 type="button"
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-expanded={menuOpen}
-                className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors ${menuOpen ? "bg-ink-100 text-ink-950" : "text-ink-600 hover:text-ink-950"}`}
+                className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm xl:px-3.5 transition-colors ${menuOpen ? "bg-ink-100 text-ink-950" : "text-ink-600 hover:text-ink-950"}`}
               >
                 Software
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${menuOpen ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -162,16 +162,16 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                className="hidden h-10 items-center gap-2 rounded-full border border-ink-150 bg-white pl-3.5 pr-2 text-sm text-ink-500 transition hover:border-ink-300 hover:text-ink-700 md:flex"
+                className="hidden h-10 items-center gap-2 rounded-full border border-ink-150 bg-white pl-3.5 pr-2 text-sm text-ink-500 transition hover:border-ink-300 hover:text-ink-700 md:flex lg:hidden"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
-                <span className="pr-6">Search</span>
+                <span className="pr-3">Search</span>
                 <kbd className="rounded-md border border-ink-150 bg-white px-1.5 py-0.5 text-[10px] font-medium text-ink-500">⌘K</kbd>
               </button>
-              <button type="button" onClick={() => setPaletteOpen(true)} className="btn-ghost h-10 w-10 p-0 md:hidden" aria-label="Search">
+              <button type="button" onClick={() => setPaletteOpen(true)} className="btn-ghost h-10 w-10 p-0 md:hidden lg:inline-flex" aria-label="Search (⌘K)" title="Search (⌘K)">
                 <Search className="h-5 w-5" aria-hidden="true" />
               </button>
-              <Link to="/saved" className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-600 transition hover:bg-ink-50 hover:text-ink-950" aria-label={`Shortlist, ${saved.length} saved`}>
+              <Link to="/saved" className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-600 lg:hidden xl:inline-flex transition hover:bg-ink-50 hover:text-ink-950" aria-label={`Shortlist, ${saved.length} saved`}>
                 <Bookmark className="h-[18px] w-[18px]" aria-hidden="true" />
                 {saved.length > 0 && (
                   <span className="absolute right-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-iris-600 px-1 text-[10px] font-semibold text-white">{saved.length}</span>

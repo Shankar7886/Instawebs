@@ -112,7 +112,7 @@ export default function Product() {
   return (
     <>
       {/* Hero */}
-      <section className="noise relative overflow-hidden border-b border-ink-150/70">
+      <section className="noise relative -mt-[68px] overflow-hidden border-b border-ink-150/70 pt-[68px]">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute -left-20 -top-40 h-[28rem] w-[28rem] rounded-full opacity-25 blur-[100px]" style={{ background: p.brandColor }} />
           <div className="absolute -right-20 -top-20 h-[22rem] w-[22rem] rounded-full bg-iris-200 opacity-50 blur-[110px]" />

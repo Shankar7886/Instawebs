@@ -169,7 +169,7 @@ export function Guide() {
   const related = g.category ? PRODUCTS.filter((p) => p.categories.includes(g.category)).slice(0, 4) : PRODUCTS.filter((p) => p.editorsPick).slice(0, 4);
   return (
     <article>
-      <header className="noise relative overflow-hidden border-b border-ink-150/70">
+      <header className="noise relative -mt-[68px] overflow-hidden border-b border-ink-150/70 pt-[68px]">
         <Aurora intensity={0.6} />
         <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />
         <div className="container-site relative max-w-3xl animate-fade-up py-16 sm:py-20">
@@ -235,7 +235,7 @@ export function About() {
   return (
     <>
       {/* Hero */}
-      <section className="noise relative overflow-hidden border-b border-ink-150/70">
+      <section className="noise relative -mt-[68px] overflow-hidden border-b border-ink-150/70 pt-[68px]">
         <Aurora intensity={0.9} />
         <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />
         <div className="container-site relative grid grid-cols-1 items-center gap-6 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-16">
