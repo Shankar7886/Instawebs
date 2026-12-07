@@ -133,9 +133,14 @@ export default function Footer() {
 
       <div className="relative border-t border-ink-150/70 bg-canvas">
         <div className="container-site flex flex-col gap-2 py-5 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
-          </p>
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            </p>
+            <p>
+              Proprietor: {SITE.contact.proprietor} · GSTIN {SITE.contact.gstin} · {SITE.contact.address}
+            </p>
+          </div>
           <p>Independent directory. No vendor has paid for a listing. Logos are trademarks of their owners.</p>
         </div>
       </div>

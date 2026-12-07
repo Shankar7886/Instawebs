@@ -1,4 +1,4 @@
-// Central place for company details. Replace every value marked PLACEHOLDER before launch.
+// Central place for business details. Values still marked PLACEHOLDER are hidden or highlighted on the site.
 export const SITE = {
   name: "TripCore Technologies",
   shortName: "TripCore",
@@ -6,17 +6,23 @@ export const SITE = {
   description:
     "An independent directory that helps businesses find, compare and shortlist the software they run on.",
   launchStatus: "pre-launch",
+  domain: "tripcoretech.com",
+  url: "https://tripcoretech.com",
   contact: {
-    email: "PLACEHOLDER: hello@your-domain.com",
+    email: "santosh@tripcoretech.com",
     phone: "PLACEHOLDER: +91 00000 00000",
-    address: "PLACEHOLDER: registered office address",
-    legalName: "PLACEHOLDER: registered legal entity name",
-    grievanceOfficer: "PLACEHOLDER: name and designation",
-    hosting: "PLACEHOLDER: hosting provider and country",
+    address: "Plot No. 12, DDA Shopping Centre, Karampura, New Delhi, Delhi 110015, India",
+    legalName: "Santosh Yadav, sole proprietor, trading as TripCore Technologies",
+    proprietor: "Santosh Yadav",
+    constitution: "Proprietorship",
+    gstin: "07GZUPS6505K2ZE",
+    grievanceOfficer: "Santosh Yadav, Proprietor",
+    hosting: "Vercel Inc. (United States), which serves the site from data centres worldwide",
+    jurisdiction: "New Delhi",
   },
   policyDates: {
-    effective: "PLACEHOLDER: effective date",
-    updated: "PLACEHOLDER: last updated date",
+    effective: "7 December 2026",
+    updated: "7 December 2026",
   },
 };
 

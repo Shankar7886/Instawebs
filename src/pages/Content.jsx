@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Briefcase, Clock, Eye, Handshake, HeartHandshake, Mail, MapPin, MessageSquareDashed, Phone, Scale, ShieldCheck, Sparkles, Target, TrendingUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Briefcase, Building2, Clock, Eye, Handshake, HeartHandshake, Mail, MapPin, MessageSquareDashed, Phone, Receipt, Scale, ShieldCheck, Sparkles, Target, TrendingUp } from "lucide-react";
 import { Aurora, Counter, EmptyState, IconTile, LogoMark, Notice, PageHero, ProductMark, Reveal } from "../components/ui";
 import DemoForm from "../components/DemoForm";
 import ProductCard from "../components/ProductCard";
@@ -469,7 +469,7 @@ export function About() {
   );
 }
 
-function ContactLine({ icon: I, label, value }) {
+function ContactLine({ icon: I, label, value, href }) {
   const placeholder = isPlaceholder(value);
   return (
     <div className="flex items-start gap-4">
@@ -478,7 +478,9 @@ function ContactLine({ icon: I, label, value }) {
       </IconTile>
       <div className="min-w-0">
         <p className="text-xs text-ink-400">{label}</p>
-        <p className={`mt-0.5 break-words text-sm font-medium ${placeholder ? "text-ember-600" : "text-ink-950"}`}>{placeholder ? "Coming before launch" : value}</p>
+        <p className={`mt-0.5 break-words text-sm font-medium ${placeholder ? "text-ember-600" : "text-ink-950"}`}>
+          {placeholder ? "Coming before launch" : href ? <a href={href} className="hover:text-iris-700">{value}</a> : value}
+        </p>
       </div>
     </div>
   );
@@ -506,9 +508,11 @@ export function Contact() {
         />
         <aside className="space-y-4">
           <div className="card space-y-6 p-6">
-            <ContactLine icon={Mail} label="Email" value={SITE.contact.email} />
-            <ContactLine icon={Phone} label="Phone" value={SITE.contact.phone} />
-            <ContactLine icon={MapPin} label="Registered office" value={SITE.contact.address} />
+            <ContactLine icon={Mail} label="Email" value={SITE.contact.email} href={`mailto:${SITE.contact.email}`} />
+            {!isPlaceholder(SITE.contact.phone) && <ContactLine icon={Phone} label="Phone" value={SITE.contact.phone} href={`tel:${SITE.contact.phone.replace(/\s/g, "")}`} />}
+            <ContactLine icon={MapPin} label="Principal place of business" value={SITE.contact.address} />
+            <ContactLine icon={Building2} label="Business" value={`${SITE.name} · ${SITE.contact.constitution} of ${SITE.contact.proprietor}`} />
+            <ContactLine icon={Receipt} label="GSTIN" value={SITE.contact.gstin} />
           </div>
           <Notice tone="warn">Pre-launch: this form isn't connected to email yet. Your message stays in your browser.</Notice>
         </aside>

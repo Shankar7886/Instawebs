@@ -20,7 +20,7 @@ function LegalPage({ eyebrow, title, children }) {
       </PageHero>
       <div className="container-site max-w-3xl py-10">
         <Notice tone="warn" title="Draft">
-          This policy is a draft and will be reviewed by legal counsel before launch. Highlighted items are still to be filled in.
+          This policy describes the site as it works during the pre-launch preview. It will be reviewed by legal counsel and updated before paid plans launch.
         </Notice>
         <div className="prose-site mt-8">{children}</div>
       </div>
@@ -59,6 +59,10 @@ export function Privacy() {
         Name and designation: <Ph value={SITE.contact.grievanceOfficer} />
         <br />
         Email: <Ph value={SITE.contact.email} />
+        <br />
+        Address: <Ph value={SITE.contact.address} />
+        <br />
+        We acknowledge complaints within 48 hours and aim to resolve them within one month.
       </p>
       <h2>Contact</h2>
       <p>
@@ -90,7 +94,7 @@ export function Terms() {
       <p>To the extent permitted by law, we aren't liable for losses arising from your use of the site or from decisions made using its content.</p>
       <h2>Governing law</h2>
       <p>
-        These terms are governed by the laws of India. Courts at <Ph value="PLACEHOLDER: city" /> have jurisdiction.
+        These terms are governed by the laws of India. Courts at <Ph value={SITE.contact.jurisdiction} /> have jurisdiction.
       </p>
     </LegalPage>
   );
